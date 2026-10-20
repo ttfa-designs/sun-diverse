@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#651e32" />
+    <meta
+      name="description"
+      content="Explore Sun Diverse Group projects in Gamazine wall coatings, tile and corrugated roof waterproofing, and mineral and torch-on membranes."
+    />
+    <title>Our Projects | Sun Diverse Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="brand-icons.css" />
+    <link rel="stylesheet" href="pages.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span>Beautiful walls. Lasting impressions.</span>
+        <div>
+          <a href="mailto:info@sundiversegroup.co.za">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            &nbsp; info@sundiversegroup.co.za
+          </a>
+          <span class="divider">|</span>
+          <span>Meadowdale, Germiston</span>
+        </div>
+      </div>
+    </div>
+    <header class="site-header" id="top">
+      <div class="container header-main">
+        <a class="header-contact" href="tel:+27696370582">
+          <span class="eyebrow">CALL US TODAY</span>
+          <strong>069 637 0582</strong>
+        </a>
+        <a class="logo" href="index.html" aria-label="Sun Diverse Group home">
+          <img class="logo-image" src="Logo.png" alt="Sun Diverse Group" />
+        </a>
+        <a class="header-quote" href="https://sundiversegroup.co.za/shop/" target="_blank" rel="noopener">
+          <span class="eyebrow">LET'S GET STARTED</span>
+          <strong>Buy Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></strong>
+        </a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+          aria-label="Open navigation"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav class="nav" id="primaryNav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About us</a>
+        <a href="products.html">Our Shop</a>
+        <a class="active" href="projects.html" aria-current="page">Projects</a>
+        <a href="contact.html">Contact</a>
+        <a class="mobile-quote" href="https://sundiversegroup.co.za/shop/" target="_blank" rel="noopener">
+          Buy Now <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
+        <div class="nav-utilities">
+          <form class="navbar-search" role="search" action="products.html" method="get">
+            <label class="visually-hidden" for="siteSearch">Search products</label>
+            <input
+              id="siteSearch"
+              name="q"
+              type="search"
+              placeholder="Search products"
+              autocomplete="off"
+            />
+            <button type="submit" aria-label="Search">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </button>
+          </form>
+          <button class="cart-link" type="button" aria-label="Shopping cart" title="Shopping cart">
+            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero projects-hero about-hero">
+        <div class="container">
+          <p class="section-kicker">SUN DIVERSE GROUP</p>
+          <h1>Our <em>Projects.</em></h1>
+          <p>Explore our wall coatings and waterproofing work, from textured home exteriors to roof protection.</p>
+        </div>
+      </section>
+      <section class="page-content container" aria-labelledby="project-gallery-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">COLOUR, TEXTURE &amp; PROTECTION</p>
+            <h2 id="project-gallery-title">See Our Work</h2>
+          </div>
+          <p class="gallery-description">Get inspired by our finishes and explore the waterproofing process. Select a category or open a photo for a closer look.</p>
+        </div>
+        <div class="project-filters" role="group" aria-label="Filter projects by service" hidden>
+          <button type="button" data-project-filter="all" aria-pressed="true" aria-controls="project-grid">All Projects</button>
+          <button type="button" data-project-filter="coatings" aria-pressed="false" aria-controls="project-grid">Gamazine Coating</button>
+          <button type="button" data-project-filter="tiles" aria-pressed="false" aria-controls="project-grid">Tile Waterproofing</button>
+          <button type="button" data-project-filter="corrugated" aria-pressed="false" aria-controls="project-grid">Corrugated Roofs</button>
+          <button type="button" data-project-filter="membranes" aria-pressed="false" aria-controls="project-grid">Mineral &amp; Torch On</button>
+        </div>
+        <p class="project-count" id="project-count" role="status" aria-live="polite">Showing all 13 projects</p>
+        <div class="project-grid" id="project-grid">
+          <article class="project-card" data-project-category="coatings">
+            <a class="project-photo" href="assets/images/gamazine-project.jpeg" target="_blank" rel="noopener" aria-label="View Gamazine residential exterior photo (opens in a new tab)">
+              <img src="assets/images/gamazine-project.jpeg" alt="Gamazine residential exterior — Sun Diverse Group project" loading="lazy" />
+              <span class="project-view" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            </a>
+            <div class="project-caption">
+              <p>Gamazine Coating</p>
+              <h3>Gamazine residential exterior</h3>
+            </div>
+          </article>
+          <article class="project-card" data-project-category="coatings">
+            <a class="project-photo" href="assets/images/gamazine-charcoal.jpg" target="_blank" rel="noopener" aria-label="View Smooth Gamazine &amp; charcoal detailing photo (opens in a new tab)">
+              <img src="assets/images/gamazine-charcoal.jpg" alt="Smooth Gamazine &amp; charcoal detailing — Sun Diverse Group project" loading="lazy" />
+              <span class="project-view" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            </a>
+            <div class="project-caption">
+              <p>Gamazine Coating</p>
+              <h3>Smooth Gamazine &amp; charcoal detailing</h3>
+            </div>
+          </article>
+          <article class="project-card" data-project-category="coatings">
+            <a class="project-photo" href="assets/images/cement-wall-detail.jpg" target="_blank" rel="noopener" aria-label="View Cementitious wall finish photo (opens in a new tab)">
+              <img src="assets/images/cement-wall-detail.jpg" alt="Cementitious wall finish — Sun Diverse Group project" loading="lazy" />
+              <span class="project-view" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            </a>
+            <div class="project-caption">
+              <p>Gamazine Coating</p>
+              <h3>Cementitious wall finish</h3>
+            </div>
+          </article>
+          <article class="project-card" data-project-category="coatings">
+            <a class="project-photo" href="assets/images/cement-wall-coating.jpg" target="_blank" rel="noopener" aria-label="View Exterior colour &amp; texture photo (opens in a new tab)">
+              <img src="assets/images/cement-wall-coating.jpg" alt="Exterior colour &amp; texture — Sun Diverse Group project" loading="lazy" />
+              <span class="project-view" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            </a>
+            <div class="project-caption">
+              <p>Gamazine Coating</p>
+              <h3>Exterior colour &amp; texture</h3>
+            </div>
+          </article>
+          <article class="project-card" data-project-category="tiles">
+            <a class="project-photo" href="assets/images/roof-before.jpeg" target="_blank" rel="noopener" aria-label="View Roof before waterproofing photo (opens in a new tab)">
+              <img src="assets/images/roof-before.jpeg" alt="Roof before waterproofing — Sun Diverse Group project" loading="lazy" />
+              <span class="project-view" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            </a>
+            <div class="project-caption">
+              <p>Tile Waterproofing</p>
+              <h3>Roof before waterproofing</h3>
+            </div>
+          </article>
+          <article class="project-card" data-project-category="tiles">
+            <a class="project-photo" href="assets/images/roof-waterproofing-process.jpeg" target="_blank" rel="noopener" aria-label="View Waterproofing in progress photo (opens in a new tab)">
+              <img src="assets/images/roof-waterproofing-process.jpeg" alt="Waterproofing in progress — Sun Diverse Group project" loading="lazy" />
+              <span class="project-view" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            </a>
+            <div class="project-caption">
+              <p>Tile Waterproofing</p>
+              <h3>Waterproofing in progress</h3>
+            </div>
+          </article>
+          <article class="project-card" data-project-category="tiles">
+            <a class="project-photo" href="assets/images/roof-waterproofing.jpeg" target="_blank" rel="noopener" aria-label="View Roof tile waterproofing photo (opens in a new tab)">
+              <img src="assets/images/roof-waterproofing.jpeg" alt="Roof tile waterproofing — Sun Diverse Group project" loading="lazy" />
+              <span class="project-view" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            </a>
+            <div class="project-caption">
+              <p>Tile Waterproofing</p>
+              <h3>Roof tile waterproofing</h3>
+            </div>
+          </article>
+          <article class="project-card" data-project-category="corrugated">
+            <a class="project-photo" href="assets/images/corrugated-roof-waterproofing.jpeg" target="_blank" rel="noopener" aria-label="View Corrugated roof waterproofing photo (opens in a new tab)">
+              <img src="assets/images/corrugated-roof-waterproofing.jpeg" alt="Corrugated roof waterproofing — Sun Diverse Group project" loading="lazy" />
+              <span class="project-view" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            </a>
+            <div class="project-caption">
+              <p>Corrugated Roofs</p>
+              <h3>Corrugated roof waterproofing</h3>
+            </div>
+          </article>
+          <article class="project-card" data-project-category="corrugated">
+            <a class="project-photo" href="assets/images/corrugated-roof-detail.jpeg" target="_blank" rel="noopener" aria-label="View Corrugated roof protection photo (opens in a new tab)">
+              <img src="assets/images/corrugated-roof-detail.jpeg" alt="Corrugated roof protection — Sun Diverse Group project" loading="lazy" />
+              <span class="project-view" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            </a>
+            <div class="project-caption">
+              <p>Corrugated Roofs</p>
+              <h3>Corrugated roof protection</h3>
+            </div>
+          </article>
+          <article class="project-card" data-project-category="membranes">
+            <a class="project-photo" href="assets/images/torch-on-silver.jpeg" target="_blank" rel="noopener" aria-label="View Torch-on with silver UV paint photo (opens in a new tab)">
+              <img src="assets/images/torch-on-silver.jpeg" alt="Torch-on with silver UV paint — Sun Diverse Group project" loading="lazy" />
+              <span class="project-view" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            </a>
+            <div class="project-caption">
+              <p>Mineral &amp; Torch On</p>
+              <h3>Torch-on with silver UV paint</h3>
+            </div>
+          </article>
+          <article class="project-card" data-project-category="membranes">
+            <a class="project-photo" href="assets/images/mineral-stone-torch-on.jpeg" target="_blank" rel="noopener" aria-label="View Mineral stone torch-on membrane photo (opens in a new tab)">
+              <img src="assets/images/mineral-stone-torch-on.jpeg" alt="Mineral stone torch-on membrane — Sun Diverse Group project" loading="lazy" />
+              <span class="project-view" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            </a>
+            <div class="project-caption">
+              <p>Mineral &amp; Torch On</p>
+              <h3>Mineral stone torch-on membrane</h3>
+            </div>
+          </article>
+          <article class="project-card" data-project-category="membranes">
+            <a class="project-photo" href="assets/images/bituminous-membrane.jpeg" target="_blank" rel="noopener" aria-label="View Bituminous membrane application photo (opens in a new tab)">
+              <img src="assets/images/bituminous-membrane.jpeg" alt="Bituminous membrane application — Sun Diverse Group project" loading="lazy" />
+              <span class="project-view" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            </a>
+            <div class="project-caption">
+              <p>Mineral &amp; Torch On</p>
+              <h3>Bituminous membrane application</h3>
+            </div>
+          </article>
+          <article class="project-card" data-project-category="membranes">
+            <a class="project-photo" href="assets/images/torch-on-silver-detail.jpeg" target="_blank" rel="noopener" aria-label="View Silver UV protective finish photo (opens in a new tab)">
+              <img src="assets/images/torch-on-silver-detail.jpeg" alt="Silver UV protective finish — Sun Diverse Group project" loading="lazy" />
+              <span class="project-view" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            </a>
+            <div class="project-caption">
+              <p>Mineral &amp; Torch On</p>
+              <h3>Silver UV protective finish</h3>
+            </div>
+          </article>
+        </div>
+        <div class="page-cta">
+          <div>
+            <h2>Let's Talk About Your Project</h2>
+            <p>Speak to our team about decorative coatings or waterproofing for your space.</p>
+          </div>
+          <a class="btn btn-maroon" href="https://sundiversegroup.co.za/shop/" target="_blank" rel="noopener">Buy Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="logo footer-logo" href="index.html">
+            <img class="logo-image" src="Logo.png" alt="Sun Diverse Group" />
+          </a>
+          <p>
+            Quality decorative wall coatings and specialist waterproofing solutions for spaces
+            across South Africa.
+          </p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="products.html">Our Shop</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="https://sundiversegroup.co.za/shop/" target="_blank" rel="noopener">Shop Online</a>
+          <a href="projects.html">Our Projects</a>
+          <a href="https://sundiversegroup.co.za/shop/" target="_blank" rel="noopener">Buy Now</a>
+        </div>
+        <div>
+          <h4>Contact Information</h4>
+          <p>98 Newton Road<br />Meadowdale, Germiston, 1614</p>
+          <a href="tel:+27696370582">069 637 0582</a>
+          <a href="mailto:info@sundiversegroup.co.za">info@sundiversegroup.co.za</a>
+          <a class="footer-cta" href="https://sundiversegroup.co.za/shop/" target="_blank" rel="noopener">
+            BUY NOW
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+      <section class="footer-retailers" aria-labelledby="footer-retailers-title">
+        <div class="container retailers-inner">
+          <h2 id="footer-retailers-title">Now available at Makro, Takealot and Amazon</h2>
+          <div class="retailer-logos">
+            <a href="https://www.makro.co.za/search?q=gamazine&amp;otracker=search&amp;otracker1=search&amp;as-show=on&amp;as=off&amp;as-pos=1&amp;as-type=HISTORY" target="_blank" rel="noopener noreferrer" aria-label="Shop Gamazine at Makro (opens in a new tab)">
+              <img src="assets/images/makro-logo.png" alt="Makro" width="266" height="55" loading="lazy" />
+            </a>
+            <a href="https://www.takealot.com/all?filter=Brand:Sun+Diverse+Group" target="_blank" rel="noopener noreferrer" aria-label="Shop Sun Diverse Group at Takealot (opens in a new tab)">
+              <img src="assets/images/takealot-logo.png" alt="Takealot" width="931" height="196" loading="lazy" />
+            </a>
+            <a href="https://www.amazon.co.za/s?k=SUN+DIVERSE+GROUP&amp;ref=bl_dp_s_web_0" target="_blank" rel="noopener noreferrer" aria-label="Shop Sun Diverse Group at Amazon (opens in a new tab)">
+              <img src="assets/images/amazon-logo.png" alt="Amazon" width="1012" height="307" loading="lazy" />
+            </a>
+          </div>
+        </div>
+      </section>
+      <div class="container footer-bottom">
+        <span>© <span id="year"></span> Sun Diverse Group. All rights reserved.</span>
+        <span>Beautiful walls. Lasting impressions.</span>
+      </div>
+    </footer>
+    <button class="ai-chat-mockup" type="button" aria-label="AI chat mockup, not connected">
+      <span class="ai-chat-tooltip" role="tooltip">AI assistant · Demo</span>
+      <i class="fa-solid fa-comments" aria-hidden="true"></i>
+      <span class="ai-chat-sparkle" aria-hidden="true">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      </span>
+    </button>
+  </body>
+</html>

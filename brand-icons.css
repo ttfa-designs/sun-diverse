@@ -1,0 +1,162 @@
+.logo-image {
+  display: block;
+  width: 240px;
+  height: auto;
+  object-fit: contain;
+  flex: 0 1 auto;
+}
+
+.footer-logo .logo-image {
+  width: 220px;
+  mix-blend-mode: screen;
+}
+
+.feature-icon i {
+  font-size: 21px;
+}
+
+.service-icon i {
+  font-size: 20px;
+}
+
+.topbar-inner .fa-envelope {
+  font-size: 12px;
+}
+
+.menu-toggle i {
+  font-size: 22px;
+  color: var(--maroon);
+}
+
+.btn i,
+.text-link i,
+.product-caption > span i,
+.gallery-item i,
+.service-arrow i {
+  font-size: .95em;
+}
+
+.ai-chat-mockup {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--maroon);
+  box-shadow: 0 8px 24px #20242b35;
+  font-size: 24px;
+  cursor: pointer;
+  animation: ai-chat-pulse 2.8s ease-out infinite;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.ai-chat-mockup:hover {
+  transform: translateY(-5px) scale(1.06);
+  background: var(--maroon-dark);
+  box-shadow: 0 12px 30px #20242b45;
+  animation-play-state: paused;
+}
+
+.ai-chat-mockup:focus-visible {
+  outline: 3px solid #ebcc65;
+  outline-offset: 4px;
+}
+
+.ai-chat-tooltip {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+  width: max-content;
+  padding: 10px 14px;
+  border-radius: 7px;
+  color: #fff;
+  background: var(--ink);
+  box-shadow: 0 5px 18px #20242b25;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(6px, -50%);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.ai-chat-tooltip::after {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-left-color: var(--ink);
+  content: '';
+  transform: translateY(-50%);
+}
+
+.ai-chat-mockup:hover .ai-chat-tooltip,
+.ai-chat-mockup:focus-visible .ai-chat-tooltip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.ai-chat-sparkle {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: var(--maroon-dark);
+  background: #ebcc65;
+  font-size: 9px;
+}
+
+@keyframes ai-chat-pulse {
+  0%, 100% {
+    box-shadow: 0 8px 24px #20242b35, 0 0 0 0 #681e3540;
+  }
+
+  55% {
+    box-shadow: 0 8px 24px #20242b35, 0 0 0 12px #681e3500;
+  }
+}
+
+@media (max-width: 700px) {
+  .logo-image {
+    width: 190px;
+  }
+
+  .footer-logo .logo-image {
+    width: 200px;
+  }
+
+  .ai-chat-mockup {
+    right: 16px;
+    bottom: 16px;
+    width: 56px;
+    height: 56px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-chat-mockup {
+    animation: none;
+    transition: none;
+  }
+
+  .ai-chat-tooltip {
+    transition: none;
+  }
+
+}

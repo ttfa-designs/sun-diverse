@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#651e32" />
+    <meta
+      name="description"
+      content="Contact Sun Diverse Group to discuss Gamazine, decorative wall coatings, waterproofing or damp proofing."
+    />
+    <title>Contact Us | Sun Diverse Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="brand-icons.css" />
+    <link rel="stylesheet" href="pages.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span>Beautiful walls. Lasting impressions.</span>
+        <div>
+          <a href="mailto:info@sundiversegroup.co.za">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            &nbsp; info@sundiversegroup.co.za
+          </a>
+          <span class="divider">|</span>
+          <span>Meadowdale, Germiston</span>
+        </div>
+      </div>
+    </div>
+    <header class="site-header" id="top">
+      <div class="container header-main">
+        <a class="header-contact" href="tel:+27696370582">
+          <span class="eyebrow">CALL US TODAY</span>
+          <strong>069 637 0582</strong>
+        </a>
+        <a class="logo" href="index.html" aria-label="Sun Diverse Group home">
+          <img class="logo-image" src="Logo.png" alt="Sun Diverse Group" />
+        </a>
+        <a class="header-quote" href="https://sundiversegroup.co.za/shop/" target="_blank" rel="noopener">
+          <span class="eyebrow">LET'S GET STARTED</span>
+          <strong>Buy Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></strong>
+        </a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+          aria-label="Open navigation"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav class="nav" id="primaryNav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About us</a>
+        <a href="products.html">Our Shop</a>
+        <a href="projects.html">Projects</a>
+        <a class="active" href="contact.html" aria-current="page">Contact</a>
+        <a class="mobile-quote" href="https://sundiversegroup.co.za/shop/" target="_blank" rel="noopener">
+          Buy Now <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
+        <div class="nav-utilities">
+          <form class="navbar-search" role="search" action="products.html" method="get">
+            <label class="visually-hidden" for="siteSearch">Search products</label>
+            <input
+              id="siteSearch"
+              name="q"
+              type="search"
+              placeholder="Search products"
+              autocomplete="off"
+            />
+            <button type="submit" aria-label="Search">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </button>
+          </form>
+          <button class="cart-link" type="button" aria-label="Shopping cart" title="Shopping cart">
+            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero about-hero">
+        <div class="container">
+          <p class="section-kicker light">LET'S WORK TOGETHER</p>
+          <h1>Tell Us About<br /><em>Your Project.</em></h1>
+          <p>
+            Whether you're exploring a new finish or need help protecting your property, our team
+            is ready to talk.
+          </p>
+        </div>
+      </section>
+      <section class="page-content container">
+        <div class="contact-section">
+          <div class="contact-copy">
+            <p class="section-kicker">GET IN TOUCH</p>
+            <h2>Ready to Transform Your Space?</h2>
+            <p>
+              Tell us what you have in mind. Whether it's a new coating, a renovation or
+              waterproofing, we're here to help you take the next step.
+            </p>
+            <div class="contact-detail">
+              <span>CALL US</span>
+              <a href="tel:+27696370582">069 637 0582</a>
+            </div>
+            <div class="contact-detail">
+              <span>EMAIL US</span>
+              <a href="mailto:info@sundiversegroup.co.za">info@sundiversegroup.co.za</a>
+            </div>
+            <div class="contact-detail">
+              <span>VISIT US</span>
+              <a href="https://maps.google.com/?q=98+Newton+Road,+Meadowdale,+Germiston,+1614" target="_blank" rel="noopener">98 Newton Road, Meadowdale, Germiston 1614</a>
+            </div>
+          </div>
+          <form class="contact-form" id="quoteForm">
+            <h3>Request a Free Quote</h3>
+            <p>Fill in the details and we'll prepare your enquiry.</p>
+            <div class="form-row">
+              <label>
+                Your Name
+                <input name="name" type="text" autocomplete="name" required placeholder="Full name" />
+              </label>
+              <label>
+                Phone Number
+                <input
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  required
+                  placeholder="Phone number"
+                />
+              </label>
+            </div>
+            <label>
+              Email Address
+              <input
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                placeholder="Email address"
+              />
+            </label>
+            <label>
+              What do you need?
+              <select name="service" required>
+                <option value="">Select a service</option>
+                <option>Gamazine Coatings</option>
+                <option>Glamour Coat</option>
+                <option>Granite / Textured Coatings</option>
+                <option>Waterproofing</option>
+                <option>Damp Proofing</option>
+                <option>Other Enquiry</option>
+              </select>
+            </label>
+            <label>
+              Tell us about your project
+              <textarea name="message" rows="4" placeholder="Your project details..."></textarea>
+            </label>
+            <button class="btn btn-maroon" type="submit">
+              Prepare Email Enquiry
+              <span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+            </button>
+            <p class="form-note" id="formStatus" role="status">
+              Your email application will open with the completed enquiry. No information is stored
+              on this demo website.
+            </p>
+          </form>
+        </div>
+        <div class="page-contact-details">
+          <div class="contact-detail">
+            <span>SHOWROOM</span>
+            <a href="https://maps.google.com/?q=98+Newton+Road,+Meadowdale,+Germiston,+1614" target="_blank" rel="noopener">98 Newton Road<br />Meadowdale, Germiston 1614</a>
+          </div>
+          <div class="contact-detail">
+            <span>CALL</span>
+            <a href="tel:+27696370582">069 637 0582</a>
+          </div>
+          <div class="contact-detail">
+            <span>EMAIL</span>
+            <a href="mailto:info@sundiversegroup.co.za">info@sundiversegroup.co.za</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="logo footer-logo" href="index.html">
+            <img class="logo-image" src="Logo.png" alt="Sun Diverse Group" />
+          </a>
+          <p>
+            Quality decorative wall coatings and specialist waterproofing solutions for spaces
+            across South Africa.
+          </p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="products.html">Our Shop</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="https://sundiversegroup.co.za/shop/" target="_blank" rel="noopener">Shop Online</a>
+          <a href="projects.html">Our Projects</a>
+          <a href="https://sundiversegroup.co.za/shop/" target="_blank" rel="noopener">Buy Now</a>
+        </div>
+        <div>
+          <h4>Contact Information</h4>
+          <p>98 Newton Road<br />Meadowdale, Germiston, 1614</p>
+          <a href="tel:+27696370582">069 637 0582</a>
+          <a href="mailto:info@sundiversegroup.co.za">info@sundiversegroup.co.za</a>
+          <a class="footer-cta" href="https://sundiversegroup.co.za/shop/" target="_blank" rel="noopener">
+            BUY NOW
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+      <section class="footer-retailers" aria-labelledby="footer-retailers-title">
+        <div class="container retailers-inner">
+          <h2 id="footer-retailers-title">Now available at Makro, Takealot and Amazon</h2>
+          <div class="retailer-logos">
+            <a href="https://www.makro.co.za/search?q=gamazine&amp;otracker=search&amp;otracker1=search&amp;as-show=on&amp;as=off&amp;as-pos=1&amp;as-type=HISTORY" target="_blank" rel="noopener noreferrer" aria-label="Shop Gamazine at Makro (opens in a new tab)">
+              <img src="assets/images/makro-logo.png" alt="Makro" width="266" height="55" loading="lazy" />
+            </a>
+            <a href="https://www.takealot.com/all?filter=Brand:Sun+Diverse+Group" target="_blank" rel="noopener noreferrer" aria-label="Shop Sun Diverse Group at Takealot (opens in a new tab)">
+              <img src="assets/images/takealot-logo.png" alt="Takealot" width="931" height="196" loading="lazy" />
+            </a>
+            <a href="https://www.amazon.co.za/s?k=SUN+DIVERSE+GROUP&amp;ref=bl_dp_s_web_0" target="_blank" rel="noopener noreferrer" aria-label="Shop Sun Diverse Group at Amazon (opens in a new tab)">
+              <img src="assets/images/amazon-logo.png" alt="Amazon" width="1012" height="307" loading="lazy" />
+            </a>
+          </div>
+        </div>
+      </section>
+      <div class="container footer-bottom">
+        <span>© <span id="year"></span> Sun Diverse Group. All rights reserved.</span>
+        <span>Beautiful walls. Lasting impressions.</span>
+      </div>
+    </footer>
+    <button class="ai-chat-mockup" type="button" aria-label="AI chat mockup, not connected">
+      <span class="ai-chat-tooltip" role="tooltip">AI assistant · Demo</span>
+      <i class="fa-solid fa-comments" aria-hidden="true"></i>
+      <span class="ai-chat-sparkle" aria-hidden="true">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      </span>
+    </button>
+  </body>
+</html>
