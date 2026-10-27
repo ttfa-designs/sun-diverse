@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#681e35">
+  <meta name="description" content="Sun Diverse commerce administration panel.">
+  <title>Admin | Sun Diverse Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="shop-data.js" defer></script>
+  <script src="data-service.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <div class="admin-login" id="adminLogin">
+    <div class="admin-login__brand">
+      <a href="index.html"><img src="Logo.png" alt="Sun Diverse Group"></a>
+      <div>
+        <span>Commerce workspace</span>
+        <h1>Run the store from one calm place.</h1>
+        <p>Manage products, orders, quotation requests and customer activity from one workspace.</p>
+      </div>
+    </div>
+    <div class="admin-login__panel">
+      <form class="login-card" id="adminLoginForm" novalidate>
+        <p class="eyebrow">Authorised access</p>
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to the Sun Diverse admin workspace.</p>
+        <label>Email address<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<div class="password-wrap"><input name="password" type="password" autocomplete="current-password" required><button type="button" data-password-toggle aria-label="Show password"><i class="fa-regular fa-eye"></i></button></div></label>
+        <p class="form-error" id="loginError" aria-live="polite"></p>
+        <button class="primary-button login-button" type="submit">Sign in <i class="fa-solid fa-arrow-right"></i></button>
+        <div class="access-note"><i class="fa-solid fa-circle-info"></i><span>Access is restricted to authorised store administrators.</span></div>
+        <a class="back-link" href="shop.html"><i class="fa-solid fa-arrow-left"></i> Return to storefront</a>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-app" id="adminApp" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="sidebar-brand" href="admin.html"><img src="Logo.png" alt="Sun Diverse Group"><span>Admin</span></a>
+      <nav class="admin-nav" aria-label="Admin navigation">
+        <button class="nav-item is-active" data-view="dashboard"><i class="fa-solid fa-grid-2"></i><span>Overview</span></button>
+        <button class="nav-item" data-view="products"><i class="fa-solid fa-box"></i><span>Products</span></button>
+        <button class="nav-item" data-view="orders"><i class="fa-solid fa-bag-shopping"></i><span>Orders</span><span class="nav-count" id="orderNavCount"></span></button>
+        <button class="nav-item" data-view="quotes"><i class="fa-regular fa-file-lines"></i><span>Quotes</span><span class="nav-count" id="quoteNavCount"></span></button>
+        <button class="nav-item" data-view="customers"><i class="fa-regular fa-user"></i><span>Customers</span></button>
+        <button class="nav-item" data-view="analytics"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="nav-item" data-view="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+        <a class="nav-item" href="shop.html" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>View store</span></a>
+        <div class="admin-profile"><span class="avatar">SA</span><div><strong>Store Admin</strong><small>Owner</small></div><button id="signOut" aria-label="Sign out"><i class="fa-solid fa-arrow-right-from-bracket"></i></button></div>
+      </div>
+    </aside>
+
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <button class="mobile-menu" id="adminMenu" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+        <div class="global-search"><i class="fa-solid fa-magnifying-glass"></i><input id="globalSearch" type="search" placeholder="Search products, orders or customers" aria-label="Search admin records"><kbd>⌘ K</kbd></div>
+        <div class="topbar-actions"><span class="storage-pill"><i class="fa-solid fa-database"></i> Local storage</span><button class="icon-button" id="notificationButton" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span></span></button><button class="avatar avatar-button" data-view-shortcut="settings">SA</button></div>
+      </header>
+
+      <main class="admin-main">
+        <section class="admin-view is-active" data-view-panel="dashboard">
+          <div class="page-heading"><div><p class="eyebrow">Store overview</p><h1>Good afternoon.</h1><p>Here is what is happening across the store today.</p></div><div class="heading-actions"><a class="secondary-button" href="shop.html" target="_blank">View storefront</a><button class="primary-button" data-new-product><i class="fa-solid fa-plus"></i> Add product</button></div></div>
+          <div class="metric-grid" id="metricGrid"></div>
+          <div class="dashboard-grid">
+            <section class="panel revenue-panel"><div class="panel-heading"><div><h2>Revenue overview</h2><p>Completed and active orders</p></div><select id="chartRange" aria-label="Revenue period"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div><div class="chart-summary"><strong id="chartTotal">R0</strong><span id="chartTrend"></span></div><div class="bar-chart" id="revenueChart" aria-label="Revenue chart"></div></section>
+            <section class="panel activity-panel"><div class="panel-heading"><div><h2>Recent activity</h2><p>Latest customer and catalogue events</p></div></div><div id="activityList"></div></section>
+          </div>
+          <div class="dashboard-grid lower-grid">
+            <section class="panel"><div class="panel-heading"><div><h2>Recent orders</h2><p>Orders that need attention</p></div><button class="text-button" data-view-shortcut="orders">View all</button></div><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody id="dashboardOrders"></tbody></table></div></section>
+            <section class="panel stock-panel"><div class="panel-heading"><div><h2>Inventory watch</h2><p>Products at or below the stock threshold</p></div><button class="text-button" data-view-shortcut="products">Manage</button></div><div id="lowStockList"></div></section>
+          </div>
+        </section>
+
+        <section class="admin-view" data-view-panel="products">
+          <div class="page-heading"><div><p class="eyebrow">Catalogue</p><h1>Products</h1><p>Manage what customers see across the storefront.</p></div><button class="primary-button" data-new-product><i class="fa-solid fa-plus"></i> Add product</button></div>
+          <div class="panel table-panel"><div class="table-toolbar"><div class="toolbar-search"><i class="fa-solid fa-magnifying-glass"></i><input data-table-search="products" type="search" placeholder="Search products"></div><select data-status-filter="products"><option value="all">All statuses</option><option value="published">Published</option><option value="draft">Draft</option><option value="archived">Archived</option></select><span class="table-count" id="productCount"></span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Price</th><th>Inventory</th><th>Status</th><th></th></tr></thead><tbody id="productsTable"></tbody></table></div></div>
+        </section>
+
+        <section class="admin-view" data-view-panel="orders">
+          <div class="page-heading"><div><p class="eyebrow">Sales</p><h1>Orders</h1><p>Review customer orders and update fulfilment status.</p></div><button class="secondary-button" id="exportOrders"><i class="fa-solid fa-download"></i> Export CSV</button></div>
+          <div class="panel table-panel"><div class="table-toolbar"><div class="toolbar-search"><i class="fa-solid fa-magnifying-glass"></i><input data-table-search="orders" type="search" placeholder="Search order or customer"></div><select data-status-filter="orders"><option value="all">All statuses</option><option value="new">New</option><option value="processing">Processing</option><option value="ready">Ready</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select><span class="table-count" id="orderCount"></span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="ordersTable"></tbody></table></div></div>
+        </section>
+
+        <section class="admin-view" data-view-panel="quotes">
+          <div class="page-heading"><div><p class="eyebrow">Pipeline</p><h1>Quote requests</h1><p>Track project enquiries from request to approval.</p></div><button class="secondary-button" id="exportQuotes"><i class="fa-solid fa-download"></i> Export CSV</button></div>
+          <div class="pipeline" id="quotePipeline"></div>
+        </section>
+
+        <section class="admin-view" data-view-panel="customers">
+          <div class="page-heading"><div><p class="eyebrow">Relationships</p><h1>Customers</h1><p>A consolidated view of order and quotation activity.</p></div></div>
+          <div class="panel table-panel"><div class="table-toolbar"><div class="toolbar-search"><i class="fa-solid fa-magnifying-glass"></i><input data-table-search="customers" type="search" placeholder="Search name, email or company"></div><span class="table-count" id="customerCount"></span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Customer</th><th>Contact</th><th>Company</th><th>Orders</th><th>Quotes</th><th>Value</th><th>Last activity</th></tr></thead><tbody id="customersTable"></tbody></table></div></div>
+        </section>
+
+        <section class="admin-view" data-view-panel="analytics">
+          <div class="page-heading"><div><p class="eyebrow">Performance</p><h1>Analytics</h1><p>Insights based on stored commerce activity.</p></div></div>
+          <div class="metric-grid" id="analyticsMetrics"></div>
+          <div class="analytics-grid"><section class="panel"><div class="panel-heading"><div><h2>Product performance</h2><p>Units and order value by product</p></div></div><div id="productPerformance"></div></section><section class="panel"><div class="panel-heading"><div><h2>Sales by province</h2><p>Order value distribution</p></div></div><div id="provincePerformance"></div></section></div>
+        </section>
+
+        <section class="admin-view" data-view-panel="settings">
+          <div class="page-heading"><div><p class="eyebrow">Configuration</p><h1>Settings</h1><p>Business details, notifications and local data tools.</p></div></div>
+          <form class="settings-grid" id="settingsForm">
+            <section class="panel settings-card"><div class="panel-heading"><div><h2>Business profile</h2><p>Used throughout the admin workspace.</p></div></div><div class="form-grid"><label>Business name<input name="businessName" required></label><label>Support email<input name="email" type="email" required></label><label>Phone number<input name="phone" required></label><label>Currency<select name="currency"><option value="ZAR">South African rand (ZAR)</option></select></label><label>Low-stock threshold<input name="lowStockThreshold" type="number" min="0" required></label></div></section>
+            <section class="panel settings-card"><div class="panel-heading"><div><h2>Notifications</h2><p>Choose which events should be highlighted.</p></div></div><label class="switch-row"><span><strong>New order alerts</strong><small>Highlight new storefront orders.</small></span><input name="orderNotifications" type="checkbox" role="switch"></label><label class="switch-row"><span><strong>Quote request alerts</strong><small>Highlight incoming project enquiries.</small></span><input name="quoteNotifications" type="checkbox" role="switch"></label></section>
+            <section class="panel settings-card data-tools"><div class="panel-heading"><div><h2>Data and migration</h2><p>Move or restore the entire local dataset.</p></div></div><div class="tool-actions"><button class="secondary-button" id="exportBackup" type="button"><i class="fa-solid fa-download"></i> Export JSON backup</button><label class="secondary-button file-button"><i class="fa-solid fa-upload"></i> Import backup<input id="importBackup" type="file" accept="application/json"></label><button class="danger-button" id="resetData" type="button"><i class="fa-solid fa-rotate-left"></i> Reset local data</button></div><p class="migration-note"><i class="fa-solid fa-code-branch"></i> Data access is isolated to <code>data-service.js</code>. The admin and storefront consume the same service contract.</p></section>
+            <div class="settings-save"><span id="settingsStatus" role="status"></span><button class="primary-button" type="submit">Save settings</button></div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="admin-dialog" id="productDialog">
+    <form id="productForm" method="dialog" novalidate>
+      <div class="dialog-heading"><div><p class="eyebrow">Catalogue item</p><h2 id="productDialogTitle">Add product</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+      <input name="id" type="hidden"><input name="createdAt" type="hidden">
+      <div class="dialog-body"><div class="form-grid product-form-grid"><label class="field-span-2">Product name<input name="name" required></label><label>SKU<input name="sku" required></label><label>Slug<input name="slug" required></label><label>Brand<input name="brand" required></label><label>Category<select name="category"><option>Gamazine</option><option>Textured Coatings</option><option>Premium Finishes</option><option>Specialist Finishes</option></select></label><label>Coating type<input name="coatingType" required></label><label>Finish<input name="finish" required></label><label>Pricing<select name="pricingMode"><option value="retail">Retail</option><option value="quote">Quote only</option></select></label><label>Retail price (R)<input name="retailPrice" type="number" min="0" step="1"></label><label>Inventory<input name="stock" type="number" min="0" step="1"></label><label>Status<select name="status"><option value="published">Published</option><option value="draft">Draft</option><option value="archived">Archived</option></select></label><label class="field-span-2">Primary image path<input name="image" placeholder="assets/images/product.png" required></label><label class="field-span-2">Description<textarea name="description" rows="3" required></textarea></label><label class="field-span-2">Features <small>Comma separated</small><input name="features" required></label><label>Environments <small>Comma separated</small><input name="environments" value="Interior, Exterior"></label><label>Package label<input name="sizeLabel" value="25 kg"></label><label>Primary colour name<input name="colorName" value="Classic White"></label><label>Primary colour HEX<input name="colorHex" type="color" value="#e9e7de"></label></div></div>
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Cancel</button><button class="primary-button" type="submit">Save product</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="admin-dialog detail-dialog" id="detailDialog"><div id="detailDialogContent"></div></dialog>
+  <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -251,6 +251,7 @@ textarea {
   color: var(--maroon-dark);
 }
 
+.account-link,
 .cart-link {
   display: grid;
   place-items: center;
@@ -266,6 +267,8 @@ textarea {
   transition: color .2s, background .2s, border-color .2s;
 }
 
+.account-link:hover,
+.account-link[aria-current="page"],
 .cart-link:hover {
   color: #fff;
   border-color: var(--maroon);
@@ -1373,10 +1376,13 @@ textarea {
     height: 40px;
   }
 
+  .account-link,
   .cart-link {
     width: 42px;
     height: 42px;
     flex-basis: 42px;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
   }
 
   .hero {

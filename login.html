@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to your Sun Diverse customer or trade account.">
+  <title>Sign in | Sun Diverse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="brand-icons.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="auth-body">
+  <a class="skip-link" href="#loginForm">Skip to sign in</a>
+
+  <main class="auth-shell">
+    <section class="auth-story" aria-labelledby="authStoryTitle">
+      <div class="auth-story__image" aria-hidden="true"></div>
+      <div class="auth-story__shade" aria-hidden="true"></div>
+
+      <a class="auth-brand" href="index.html" aria-label="Sun Diverse home">
+        <img src="Logo.png" alt="Sun Diverse Group">
+      </a>
+
+      <div class="auth-story__content">
+        <p class="auth-eyebrow">Built for better projects</p>
+        <h1 id="authStoryTitle">Your project desk,<br>in one place.</h1>
+        <p class="auth-story__intro">Return to your product selections, quote requests and project planning tools.</p>
+
+        <ul class="auth-benefits" aria-label="Account benefits">
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Keep project details together</span></li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Move from product selection to quote</span></li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Get support from a coatings specialist</span></li>
+        </ul>
+      </div>
+
+      <p class="auth-story__support">Project support <a href="tel:0696370582">069 637 0582</a></p>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="loginTitle">
+      <div class="auth-panel__topbar">
+        <a href="shop.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to shop</a>
+        <a href="index.html" class="auth-panel__home" aria-label="Sun Diverse home">
+          <img src="Logo.png" alt="Sun Diverse Group">
+        </a>
+      </div>
+
+      <div class="auth-card">
+        <div id="loginView">
+          <p class="auth-kicker">Account access</p>
+          <h2 id="loginTitle">Welcome back</h2>
+          <p class="auth-lead" id="accountDescription">Sign in to continue shopping and planning your project.</p>
+
+          <div class="account-switch" role="group" aria-label="Choose account type">
+            <button class="account-switch__button is-active" type="button" data-account-type="customer" aria-pressed="true">Customer</button>
+            <button class="account-switch__button" type="button" data-account-type="trade" aria-pressed="false">Trade account</button>
+          </div>
+
+          <form id="loginForm" class="login-form" novalidate>
+            <input type="hidden" id="accountType" name="accountType" value="customer">
+
+            <div class="form-field">
+              <label for="loginEmail">Email address</label>
+              <input id="loginEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.co.za" aria-describedby="emailError" required>
+              <p class="field-error" id="emailError" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="loginPassword">Password</label>
+              <div class="password-field">
+                <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="passwordError" minlength="6" required>
+                <button class="password-toggle" id="passwordToggle" type="button" aria-label="Show password" aria-pressed="false">
+                  <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="field-error" id="passwordError" aria-live="polite"></p>
+            </div>
+
+            <div class="form-options">
+              <label class="remember-option">
+                <input id="rememberEmail" type="checkbox">
+                <span>Remember my email</span>
+              </label>
+              <button class="text-button" id="forgotPasswordButton" type="button">Forgot password?</button>
+            </div>
+
+            <button class="auth-submit" type="submit">
+              <span>Sign in</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+          </form>
+
+          <div class="auth-secondary">
+            <p>Need a trade account?</p>
+            <a href="quote.html">Request trade access <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+
+          <p class="auth-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Keep your account details private and sign out on shared devices.</p>
+        </div>
+
+        <section class="login-success" id="loginSuccess" hidden aria-labelledby="successTitle">
+          <span class="login-success__icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+          <p class="auth-kicker">Sign-in complete</p>
+          <h2 id="successTitle" tabindex="-1">Good to see you.</h2>
+          <p>You can continue exploring the storefront now.</p>
+          <div class="login-success__actions">
+            <a class="auth-submit" href="shop.html"><span>Continue shopping</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="secondary-action" href="quote.html">Prepare a project quote</a>
+          </div>
+          <button class="text-button" id="useAnotherAccount" type="button">Use another account</button>
+        </section>
+      </div>
+
+      <p class="auth-legal">By continuing, you agree to use your account responsibly.</p>
+    </section>
+  </main>
+
+  <dialog class="recovery-dialog" id="recoveryDialog" aria-labelledby="recoveryTitle">
+    <form class="recovery-form" id="recoveryForm" method="dialog" novalidate>
+      <button class="dialog-close" id="closeRecovery" type="button" aria-label="Close password recovery"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <span class="dialog-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+      <p class="auth-kicker">Account recovery</p>
+      <h2 id="recoveryTitle">Reset your password</h2>
+      <p>Enter your email and we will prepare the recovery request.</p>
+      <div class="form-field">
+        <label for="recoveryEmail">Email address</label>
+        <input id="recoveryEmail" name="recoveryEmail" type="email" autocomplete="email" placeholder="you@company.co.za" required>
+        <p class="field-error" id="recoveryError" aria-live="polite"></p>
+      </div>
+      <button class="auth-submit" type="submit"><span>Prepare reset request</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      <p class="form-status" id="recoveryStatus" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

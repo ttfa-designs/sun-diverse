@@ -127,3 +127,17 @@ if (projectFilters && projectCards.length) {
     }
   });
 }
+
+document.querySelectorAll('.nav-utilities').forEach((utilities) => {
+  if (utilities.querySelector('.account-link')) return;
+
+  const accountLink = document.createElement('a');
+  accountLink.className = 'account-link';
+  accountLink.href = 'login.html';
+  accountLink.setAttribute('aria-label', 'Sign in to your account');
+  accountLink.title = 'Sign in';
+  accountLink.innerHTML = '<i class="fa-regular fa-user" aria-hidden="true"></i>';
+
+  const cartLink = utilities.querySelector('.cart-link');
+  utilities.insertBefore(accountLink, cartLink);
+});
