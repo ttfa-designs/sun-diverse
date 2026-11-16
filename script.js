@@ -31,6 +31,93 @@ if (menuToggle && primaryNav) {
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
+const chatToggle = document.querySelector('.ai-chat-mockup');
+if (chatToggle) {
+  const panel = document.createElement('section');
+  panel.id = 'ai-chat-panel';
+  panel.className = 'ai-chat-panel';
+  panel.hidden = true;
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-labelledby', 'ai-chat-title');
+  panel.innerHTML = `
+    <header class="ai-chat-header">
+      <div><strong id="ai-chat-title">Sun Diverse assistant</strong><small>AI powered by Cloudflare</small></div>
+      <button type="button" class="ai-chat-close" aria-label="Close assistant">×</button>
+    </header>
+    <div class="ai-chat-messages" role="log" aria-label="Conversation" aria-live="polite"></div>
+    <p class="ai-chat-status" role="status"></p>
+    <form class="ai-chat-form">
+      <label class="ai-chat-label" for="ai-chat-input">Your message</label>
+      <div><input id="ai-chat-input" name="message" placeholder="Ask about our coatings…" maxlength="2000" required autocomplete="off" /><button type="submit">Send</button></div>
+    </form>`;
+  document.body.append(panel);
+  const log = panel.querySelector('.ai-chat-messages');
+  const form = panel.querySelector('form');
+  const input = panel.querySelector('input');
+  const send = form.querySelector('button');
+  const status = panel.querySelector('.ai-chat-status');
+  const history = [];
+  let pending = false;
+
+  function addMessage(role, content) {
+    const message = document.createElement('p');
+    message.className = `ai-chat-message ai-chat-message-${role}`;
+    message.textContent = content;
+    log.append(message);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function setChatOpen(open) {
+    panel.hidden = !open;
+    chatToggle.setAttribute('aria-expanded', String(open));
+    chatToggle.setAttribute('aria-label', open ? 'Close AI assistant' : 'Open AI assistant');
+    if (open) input.focus();
+    else chatToggle.focus();
+  }
+
+  addMessage('assistant', 'Hello! How can I help with your coatings or waterproofing project?');
+  chatToggle.addEventListener('click', () => setChatOpen(panel.hidden));
+  panel.querySelector('.ai-chat-close').addEventListener('click', () => setChatOpen(false));
+  panel.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setChatOpen(false);
+  });
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const content = input.value.trim();
+    if (!content || pending) return;
+    pending = true;
+    send.disabled = true;
+    input.value = '';
+    addMessage('user', content);
+    status.textContent = 'Thinking…';
+    const messages = [...history.slice(-10), { role: 'user', content }];
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages }),
+        signal: AbortSignal.timeout(30000),
+      });
+      const data = await response.json();
+      if (!response.ok || typeof data.reply !== 'string') {
+        throw new Error(data.error || 'The assistant is unavailable. Please try again or call 069 637 0582.');
+      }
+      history.push({ role: 'user', content }, { role: 'assistant', content: data.reply });
+      addMessage('assistant', data.reply);
+      status.textContent = '';
+    } catch (error) {
+      status.textContent = error instanceof SyntaxError || error.name === 'TimeoutError'
+        ? 'The assistant is unavailable. Please try again or call 069 637 0582.'
+        : error.message;
+      input.value = content;
+    } finally {
+      pending = false;
+      send.disabled = false;
+      if (!panel.hidden) input.focus();
+    }
+  });
+}
+
 const featureCards = document.querySelector('.features');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -69,7 +156,7 @@ if (productSearch && productCards.length && productSearchStatus) {
     productSearchStatus.hidden = false;
     productSearchStatus.textContent = matchCount
       ? `${matchCount} product${matchCount === 1 ? '' : 's'} found for “${searchTerm}”.`
-      : `No products found for “${searchTerm}”. Try Gamazine, Peppermint, Cherry Red or Glamour Coat.`;
+      : `No products found for “${searchTerm}”. Try Enduraplast, Peppermint or Cherry Red.`;
   }
 }
 

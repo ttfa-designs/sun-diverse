@@ -54,7 +54,28 @@
     quoteNotifications: true,
   };
 
-  const products = () => read(KEYS.products, baseProducts());
+  // Refresh bucket artwork in saved catalogues while preserving product edits.
+  const bucketImage = 'assets/images/Enduroplast Cherry Red Coating Bucket.png';
+  const retiredBucketImages = new Set([
+    'assets/images/texturedBucket.png',
+    'assets/images/berry.png',
+    'assets/images/peppermint.png',
+    'assets/images/bucket4.png',
+    'assets/images/bucket3.png',
+  ]);
+  const legacyBucketSwatches = {
+    'enduraplast-cherry-red': 'assets/images/Cherry-Red.jpeg',
+    'peppermint-wall-coating': 'assets/images/pepperMint.jpeg',
+  };
+  const products = () => read(KEYS.products, baseProducts()).map((product) => ({
+    ...product,
+    images: product.images.map((image) => retiredBucketImages.has(image) ? bucketImage : image),
+    availableColors: product.availableColors.map((color) => ({
+      ...color,
+      image: retiredBucketImages.has(color.image) || (legacyBucketSwatches[product.id] && color.image === legacyBucketSwatches[product.id])
+        ? bucketImage : color.image,
+    })),
+  }));
   const orders = () => read(KEYS.orders, initialOrders);
   const quotes = () => read(KEYS.quotes, initialQuotes);
 

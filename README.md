@@ -55,6 +55,13 @@ Before production launch:
 ## Deployment
 Upload the HTML, CSS, JavaScript and image assets together to a static hosting root, or deploy the folder to Vercel as an Other/static project.
 
+## AI assistant
+The floating message button opens the assistant on every page. Replies use Cloudflare Workers AI through the Vercel serverless function in `api/chat.js`; API credentials stay on the server. The integration follows [Cloudflare's REST API guide](https://developers.cloudflare.com/workers-ai/get-started/rest-api/).
+
+Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` to the Vercel project's environment variables, then redeploy. Create the token from Cloudflare's Workers AI “Use REST API” screen. `.env.example` lists the required variables. Do not put credentials in frontend JavaScript.
+
+Use `vercel dev` to test the chat locally with these variables in `.env.local`. A plain static server previews the site and chat panel, but cannot run the AI endpoint. Without credentials, the assistant displays a contact fallback. Configure request rate limits in your hosting provider before opening the endpoint to public traffic.
+
 ## Important before publishing
 - Font Awesome icons load from cdnjs; the pages need internet access for those icons to render.
 - The original Sun Diverse Group logo is used from `Logo.png`.
