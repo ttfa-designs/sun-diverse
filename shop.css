@@ -8,7 +8,7 @@
 .cart-link { position: relative; }
 .cart-count { position: absolute; right: -5px; top: -6px; min-width: 18px; height: 18px; padding: 0 5px; display: grid; place-items: center; border-radius: 99px; background: var(--maroon); color: #fff; font-size: 9px; font-weight: 800; }
 .cart-count[hidden] { display: none; }
-.shop-hero { min-height: 510px; display: grid; align-items: end; color: #fff; background: linear-gradient(90deg, #20171cdd 0 43%, #20171c44), url('assets/images/company-coatings.jpeg') center 46%/cover; }
+.shop-hero { min-height: 510px; display: grid; align-items: end; color: #fff; background: linear-gradient(90deg, #20171cdd 0 43%, #20171c44), url('assets/images/Building3.jpg') center 56%/cover; }
 .shop-hero-inner { padding-block: 86px 72px; }
 .shop-hero h1 { max-width: 670px; margin: 0 0 18px; font: 800 clamp(44px, 6vw, 76px)/.98 Manrope,sans-serif; letter-spacing: -.055em; }
 .shop-hero p:not(.section-kicker) { max-width: 580px; margin: 0 0 28px; color: #f4ebee; line-height: 1.75; }

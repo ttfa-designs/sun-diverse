@@ -6,7 +6,11 @@
   const escapeHtml = (value = '') => String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]);
   const getProduct = (slugOrId) => products.find((p) => p.slug === slugOrId || p.id === slugOrId);
   const safeCart = () => { try { return JSON.parse(localStorage.getItem(config.storageKey)) || []; } catch { return []; } };
-  let cart = safeCart();
+  // Discard retired products and package options so invisible lines cannot affect totals.
+  let cart = safeCart().filter((item) => {
+    const product = getProduct(item.productId);
+    return product?.pricingMode === 'retail' && product.availableSizes.some((size) => size.value === item.size);
+  });
   const saveCart = () => { localStorage.setItem(config.storageKey, JSON.stringify(cart)); renderCart(); };
   const cartKey = (item) => `${item.productId}:${item.color}:${item.size}`;
   const subtotal = () => cart.reduce((sum, item) => sum + item.price * item.quantity, 0);

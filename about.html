@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="pages.css" />
     <script src="script.js" defer></script>
   </head>
-  <body>
+  <body class="about-page">
     <div class="topbar">
       <div class="container topbar-inner">
         <span>Beautiful walls. Lasting impressions.</span>
@@ -99,7 +99,7 @@
           <p>We help make South African homes and businesses more distinctive, one finish at a time.</p>
         </div>
       </section>
-      <section class="about about-director">
+      <section class="about about-director container" aria-labelledby="director-title">
           <div class="about-media">
             <img
               class="director-portrait"
@@ -109,10 +109,10 @@
           </div>
           <div class="about-content">
             <p class="section-kicker">MEET OUR DIRECTOR</p>
-            <h2>Mmatsatsi Rampa</h2>
+            <h2 id="director-title">Mmatsatsi Rampa</h2>
             <div class="accent-line"></div>
             <p>
-              We specialise in manufacturing wall coatings, including Gamazine paint, Granite
+              We specialise in manufacturing wall coatings, including Enduraplast paint, Granite
               coating, Glamour Coat Paint and various textured paints. We also specialise in
               building projects, including waterproofing for roof leaks and damp proofing for
               residential and commercial properties, with guaranteed workmanship. We are a
@@ -128,7 +128,7 @@
             <p>
               With years of experience in sales and marketing, Mmatsatsi plans to grow
               Sun Diverse Group by providing first-class service delivery for all things
-              Gamazine paint.
+              Enduraplast paint.
             </p>
             <a class="text-link" href="contact.html">
               TALK TO OUR TEAM
@@ -143,7 +143,7 @@
             <h2>Visit Us At Our New Premises</h2>
             <p>
               We’re excited to announce the opening of our brand-new <strong>Sun Diverse Group
-              showroom</strong>! Come and experience our full range of <strong>Gamazine</strong>
+              showroom</strong>! Come and experience our full range of <strong>Enduraplast</strong>
               and <strong>Glamour Coat</strong> paints in person. See the vibrant colours, feel
               the textures and choose the perfect finish for your space with confidence.
             </p>
@@ -169,44 +169,28 @@
         </div>
       </section>
       <section class="section container factory-supply" aria-labelledby="factory-supply-title">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">FACTORY-DIRECT COATINGS</p>
-            <h2 id="factory-supply-title">Gamazine Factory Supply Across South Africa</h2>
-          </div>
-        </div>
-        <div class="page-copy">
+        <figure class="about-product-image">
+          <img src="assets/images/berry.png" alt="Enduraplast decorative wall coating bucket in Cherry Red" width="1122" height="1402" loading="lazy" />
+          <figcaption>Colour. Texture. Lasting protection.</figcaption>
+        </figure>
+        <div class="about-product-copy">
+          <p class="section-kicker">FACTORY-DIRECT COATINGS</p>
+          <h2 id="factory-supply-title">Enduraplast, made for your space.</h2>
           <p>
-            Sun Diverse Group continues to expand its nationwide factory network, helping
-            homeowners, contractors, developers and resellers source premium decorative wall
-            coatings directly from trusted suppliers. Whether you are comparing products,
-            looking for a nearby factory or planning your next project, our team can help you
-            find the right decorative coating solution backed by expert advice and factory-direct pricing.
+            Bring your walls to life with Enduraplast decorative wall coatings. From rich
+            colours to distinctive textures, our range helps homeowners, contractors and
+            developers create beautiful interior and exterior finishes.
           </p>
           <p>
-            Explore our growing network of factory locations, including our
-            <a href="https://sundiversegroup.co.za/gamazine-factory-south-africa/">Gamazine Factory South Africa</a>,
-            <a href="https://sundiversegroup.co.za/gamazine-factory-in-johannesburg/">Gamazine Factory Johannesburg</a>,
-            <a href="https://sundiversegroup.co.za/gamazine-factory-east-london/">Gamazine Factory East London</a>,
-            <a href="https://sundiversegroup.co.za/gamazine-factory-bedfordview/">Gamazine Factory Bedfordview</a>,
-            <a href="https://sundiversegroup.co.za/gamazine-factory-meadowdale/">Gamazine Factory Meadowdale</a>
-            and <a href="https://sundiversegroup.co.za/gamazine-factory-shop-pretoria/">Gamazine Factory Shop Pretoria</a>.
+            We combine quality products, factory-direct pricing and practical advice to help
+            you choose the right coating for your next project, wherever you are in South Africa.
           </p>
-          <p>
-            If you’re comparing products before purchasing, we also recommend viewing our
-            <a href="https://sundiversegroup.co.za/gamazine-price-list-lenasia/">Gamazine Price List</a>,
-            reviewing the latest <a href="https://sundiversegroup.co.za/20l-gamazine-prices-south-africa/">20L Gamazine Prices South Africa</a>
-            and exploring our complete range of
-            <a href="https://sundiversegroup.co.za/gamazine-paint-colours-south-africa/">Gamazine Paint Colours</a>.
-            Customers looking for additional decorative finishes can browse our
-            <a href="https://sundiversegroup.co.za/product-category/glamour-coat/">Glamour Coat Decorative Wall Coatings</a>
-            for premium interior and exterior wall coating solutions.
-          </p>
-          <p>
-            Sun Diverse Group combines quality products, nationwide factory supply and practical
-            expertise to help customers choose decorative wall coatings that deliver long-lasting
-            performance and exceptional finishes throughout South Africa.
-          </p>
+          <ul class="about-product-benefits">
+            <li><i class="fa-solid fa-paint-roller" aria-hidden="true"></i> Decorative colours &amp; textures</li>
+            <li><i class="fa-solid fa-house" aria-hidden="true"></i> Interior &amp; exterior finishes</li>
+            <li><i class="fa-solid fa-comments" aria-hidden="true"></i> Expert product advice</li>
+          </ul>
+          <a class="btn btn-maroon" href="shop.html">Shop Enduraplast <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
       </section>
       <section class="gallery-section section" aria-label="Our vision and products">
@@ -217,13 +201,13 @@
             <p>
               Our vision is to continue growing our footprint year on year in residential and
               commercial markets, nationally and across the rest of Africa. We aim to be the
-              preferred wall coating and Gamazine paint manufacturer, and the preferred
+              preferred wall coating and Enduraplast paint manufacturer, and the preferred
               waterproofing and damp proofing specialist.
             </p>
             <p>
               This will be achieved through our contractors certification programme, which
               empowers emerging contractors with training to deliver world-class service to
-              our customers and become independent resellers of our Gamazine and selected products.
+              our customers and become independent resellers of our Enduraplast and selected products.
             </p>
           </article>
           <article class="page-card">
@@ -232,7 +216,7 @@
             <p>
               With quality at the core of our values, our manufactured wall coatings are
               SABS (ISO 9000:2015) approved to meet the highest standards. Sun Diverse Group
-              is a reputable manufacturer of Glamour Coat paint, Gamazine paint and more,
+              is a reputable manufacturer of Glamour Coat paint, Enduraplast paint and more,
               providing impeccable service delivery to our clients.
             </p>
             <p>

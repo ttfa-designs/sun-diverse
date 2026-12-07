@@ -9,6 +9,7 @@
 
   const KEYS = {
     products: 'sun-diverse-admin-products-v1',
+    catalogueVersion: 'sun-diverse-catalogue-version',
     orders: 'sun-diverse-admin-orders-v1',
     quotes: 'sun-diverse-admin-quotes-v1',
     settings: 'sun-diverse-admin-settings-v1',
@@ -54,28 +55,39 @@
     quoteNotifications: true,
   };
 
-  // Refresh bucket artwork in saved catalogues while preserving product edits.
-  const bucketImage = 'assets/images/Enduroplast Cherry Red Coating Bucket.png';
-  const retiredBucketImages = new Set([
-    'assets/images/texturedBucket.png',
-    'assets/images/berry.png',
-    'assets/images/peppermint.png',
-    'assets/images/bucket4.png',
-    'assets/images/bucket3.png',
-  ]);
-  const legacyBucketSwatches = {
-    'enduraplast-cherry-red': 'assets/images/Cherry-Red.jpeg',
-    'peppermint-wall-coating': 'assets/images/pepperMint.jpeg',
+  // Migrate saved stock once, keeping prices, inventory, custom products and order history.
+  const products = () => {
+    const defaults = baseProducts();
+    const saved = read(KEYS.products, defaults);
+    const version = window.SUN_SHOP?.config.catalogueVersion;
+    if (read(KEYS.catalogueVersion, null) === version) return saved;
+
+    const retiredIds = new Set(['enduroplast-white', 'glamour-coat-grey', 'granite-textured']);
+    const defaultIds = new Set(defaults.map((product) => product.id));
+    const updated = defaults.map((product) => {
+      const existing = saved.find((item) => item.id === product.id);
+      if (!existing) return product;
+      return {
+        ...product, ...existing,
+        name: product.name, slug: product.slug, category: product.category,
+        description: product.description, images: product.images,
+        features: product.features, specifications: product.specifications,
+        coverage: product.coverage, coatingType: product.coatingType,
+        availableColors: product.availableColors,
+        availableSizes: product.availableSizes.map((size) => ({
+          ...size,
+          ...(existing.pricingMode === 'retail' ? { price: existing.retailPrice } : {}),
+        })),
+      };
+    });
+    const additional = saved.filter((product) => !defaultIds.has(product.id)).map((product) =>
+      retiredIds.has(product.id) ? { ...product, status: 'archived' } : product
+    );
+    const catalogue = [...updated, ...additional];
+    localStorage.setItem(KEYS.products, JSON.stringify(catalogue));
+    localStorage.setItem(KEYS.catalogueVersion, JSON.stringify(version));
+    return catalogue;
   };
-  const products = () => read(KEYS.products, baseProducts()).map((product) => ({
-    ...product,
-    images: product.images.map((image) => retiredBucketImages.has(image) ? bucketImage : image),
-    availableColors: product.availableColors.map((color) => ({
-      ...color,
-      image: retiredBucketImages.has(color.image) || (legacyBucketSwatches[product.id] && color.image === legacyBucketSwatches[product.id])
-        ? bucketImage : color.image,
-    })),
-  }));
   const orders = () => read(KEYS.orders, initialOrders);
   const quotes = () => read(KEYS.quotes, initialQuotes);
 

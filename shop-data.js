@@ -1,74 +1,60 @@
 /* Central catalogue and commercial rules. Connect these values to the production API when available. */
-window.SUN_SHOP = {
-  config: {
-    currency: 'ZAR',
-    bulkQuoteThreshold: 10,
-    storageKey: 'sun-diverse-cart-v1',
-  },
-  products: [
+(() => {
+  const stockDirectory = 'assets/images/typesStock/';
+  const stock = [
     {
-      id: 'enduroplast-white', slug: 'enduroplast-textured-wall-coating',
-      name: 'Enduraplast Textured Wall Coating', brand: 'Enduraplast', category: 'Textured Coatings',
-      description: 'A decorative textured wall coating for interior and exterior applications.',
-      images: ['assets/images/Enduroplast Cherry Red Coating Bucket.png', 'assets/images/enduraplast-white.jpg'],
-      features: ['Interior & exterior', 'Textured finish', '25 kg bucket'], applications: ['Interior walls', 'Exterior walls', 'Ceilings'],
-      surfaceTypes: ['Prepared plaster', 'Prepared masonry'],
-      specifications: { 'Pack size': '25 kg', 'Finish': 'Textured', 'Availability': 'Standard and custom colours' },
-      coverage: null, finish: 'Textured', environments: ['Interior', 'Exterior'], coatingType: 'Enduraplast',
-      availableSizes: [{ label: '25 kg', value: '25kg', price: 849 }],
-      availableColors: [{ name: 'Classic White', value: 'white', hex: '#e9e7de', family: 'Neutral', image: 'assets/images/enduraplast-white.jpg' }],
-      customColorAvailable: true, retailPrice: 849, pricingMode: 'retail', bulkQuoteAvailable: true,
-      minimumOrderQuantity: 1,
-    },
-    {
+      file: 'Cherry Red Enduraplast Paint Bucket.png',
       id: 'enduraplast-cherry-red', slug: 'sdg-enduraplast-cherry-red',
-      name: 'SDG Enduraplast — Cherry Red', brand: 'Sun Diverse Group', category: 'Enduraplast',
-      description: 'A washable, hydrophobic decorative coating for interior and exterior walls and ceilings.',
-      images: ['assets/images/Enduroplast Cherry Red Coating Bucket.png', 'assets/images/Cherry-Red.jpeg'],
-      features: ['Washable finish', 'Interior & exterior', '25 kg bucket'], applications: ['Interior walls', 'Exterior walls', 'Ceilings'],
-      surfaceTypes: ['Prepared plaster', 'Prepared masonry'],
-      specifications: { 'Pack size': '25 kg', 'Spread rate': '6–8 m² per bucket', 'Applied thickness': '3 mm' },
-      coverage: { min: 6, max: 8, display: '6–8 m² per 25 kg bucket' }, finish: 'Textured', environments: ['Interior', 'Exterior'], coatingType: 'Enduraplast',
-      availableSizes: [{ label: '25 kg', value: '25kg', price: 899 }],
-      availableColors: [{ name: 'Cherry Red', value: 'cherry-red', hex: '#8f2738', family: 'Red', image: 'assets/images/Enduroplast Cherry Red Coating Bucket.png' }],
-      customColorAvailable: true, retailPrice: 899, pricingMode: 'retail', bulkQuoteAvailable: true,
-      minimumOrderQuantity: 1,
+      range: 'Enduraplast', colour: 'Cherry Red', hex: '#a83249', family: 'Red',
+      spread: [6, 8], price: 899,
     },
     {
+      file: 'Dark Chocolate Enduraplast Coating Bucket.png',
+      id: 'enduraplast-dark-chocolate', slug: 'dark-chocolate-enduraplast-coating',
+      range: 'Enduraplast', colour: 'Dark Chocolate', hex: '#403732', family: 'Brown',
+      spread: [6, 8], price: null,
+    },
+    {
+      file: 'Enduraglam Kalahari Paint Bucket.png',
+      id: 'enduraglam-kalahari', slug: 'enduraglam-kalahari-paint',
+      range: 'Enduraglam', colour: 'Kalahari', hex: '#b7a78a', family: 'Neutral',
+      spread: [5, 6], price: null,
+    },
+    {
+      file: 'Enduraglam Peppermint Paint Bucket.png',
       id: 'peppermint-wall-coating', slug: 'peppermint-wall-coating',
-      name: 'Peppermint Wall Coating', brand: 'Sun Diverse Group', category: 'Enduraplast',
-      description: 'A textured coating made with specialised stones, coloured stones, glitter and chips.',
-      images: ['assets/images/Enduroplast Cherry Red Coating Bucket.png', 'assets/images/pepperMint.jpeg'],
-      features: ['Interior & exterior', 'Weather resistant', '25 kg bucket'], applications: ['Interior walls', 'Exterior walls', 'Ceilings'],
-      surfaceTypes: ['Prepared plaster', 'Prepared masonry'],
-      specifications: { 'Pack size': '25 kg', 'Spread rate': '5–6 m² per bucket', 'Applied thickness': '3 mm' },
-      coverage: { min: 5, max: 6, display: '5–6 m² per 25 kg bucket' }, finish: 'Textured', environments: ['Interior', 'Exterior'], coatingType: 'Enduraplast',
-      availableSizes: [{ label: '25 kg', value: '25kg', price: 899 }],
-      availableColors: [{ name: 'Peppermint', value: 'peppermint', hex: '#a8c6b2', family: 'Green', image: 'assets/images/Enduroplast Cherry Red Coating Bucket.png' }],
-      customColorAvailable: true, retailPrice: 899, pricingMode: 'retail', bulkQuoteAvailable: true,
-      minimumOrderQuantity: 1,
+      range: 'Enduraglam', colour: 'Peppermint', hex: '#91b94b', family: 'Green',
+      spread: [5, 6], price: 899,
     },
-    {
-      id: 'glamour-coat-grey', slug: 'glamour-coat-grey',
-      name: 'Enduraplast — Grey', brand: 'Sun Diverse Group', category: 'Premium Finishes',
-      description: 'A premium wall texture represented in the existing Sun Diverse product range.',
-      images: ['assets/images/glamour-coat-grey.jpg'], features: ['Premium texture', 'Project specification', 'Custom quotation'],
-      applications: ['Feature walls', 'Commercial interiors'], surfaceTypes: ['Confirm with technical team'],
-      specifications: { 'Finish': 'Textured', 'Pricing': 'Project quotation' }, coverage: null, finish: 'Textured',
-      environments: ['Interior'], coatingType: 'Enduraplast', availableSizes: [{ label: 'Project pack', value: 'project' }],
-      availableColors: [{ name: 'Cornerstone Grey', value: 'grey', hex: '#77797b', family: 'Grey', image: 'assets/images/glamour-coat-grey.jpg' }],
-      customColorAvailable: true, retailPrice: null, pricingMode: 'quote', bulkQuoteAvailable: true, minimumOrderQuantity: 1,
+  ];
+
+  window.SUN_SHOP = {
+    config: {
+      currency: 'ZAR',
+      bulkQuoteThreshold: 10,
+      storageKey: 'sun-diverse-cart-v1',
+      catalogueVersion: 'types-stock-v1',
     },
-    {
-      id: 'granite-textured', slug: 'granite-textured-coating',
-      name: 'Granite & Textured Coating', brand: 'Sun Diverse Group', category: 'Specialist Finishes',
-      description: 'A character-rich textured finish for projects requiring a tailored specification.',
-      images: ['assets/images/enduraplast-texture.png'], features: ['Project-led selection', 'Custom colour options', 'Technical consultation'],
-      applications: ['Commercial walls', 'Architectural features'], surfaceTypes: ['Confirm with technical team'],
-      specifications: { 'Finish': 'Granite texture', 'Pricing': 'Project quotation' }, coverage: null, finish: 'Granite',
-      environments: ['Interior', 'Exterior'], coatingType: 'Granite', availableSizes: [{ label: 'Project pack', value: 'project' }],
-      availableColors: [{ name: 'Natural Granite', value: 'natural', hex: '#8e8a82', family: 'Neutral', image: 'assets/images/enduraplast-texture.png' }],
-      customColorAvailable: true, retailPrice: null, pricingMode: 'quote', bulkQuoteAvailable: true, minimumOrderQuantity: 1,
-    },
-  ],
-};
+    products: stock.map((item) => {
+      const image = `${stockDirectory}${item.file}`;
+      const name = item.file.replace(/\.png$/i, '').replace(/\bbucket\b/gi, '').replace(/\s+/g, ' ').trim();
+      const spread = `${item.spread[0]}–${item.spread[1]} m²`;
+      return {
+        id: item.id, slug: item.slug, name, brand: 'Sun Diverse Group', category: item.range,
+        description: `${item.range} protective decorative wall coating in ${item.colour}, for interior walls, exterior walls and ceilings.`,
+        images: [image],
+        features: ['Interior & exterior', 'Decorative finish', '20 L'],
+        applications: ['Interior walls', 'Exterior walls', 'Ceilings'],
+        surfaceTypes: ['Prepared plaster', 'Prepared masonry'],
+        specifications: { 'Pack size': '20 L', 'Spread rate': `${spread} per bucket`, 'Finish': 'Textured' },
+        coverage: { min: item.spread[0], max: item.spread[1], display: `${spread} per 20 L bucket` },
+        finish: 'Textured', environments: ['Interior', 'Exterior'], coatingType: item.range,
+        availableSizes: [{ label: '20 L', value: '20l', ...(item.price !== null ? { price: item.price } : {}) }],
+        availableColors: [{ name: item.colour, value: item.colour.toLowerCase().replace(/\s+/g, '-'), hex: item.hex, family: item.family, image }],
+        customColorAvailable: true, retailPrice: item.price,
+        pricingMode: item.price !== null ? 'retail' : 'quote',
+        bulkQuoteAvailable: true, minimumOrderQuantity: 1,
+      };
+    }),
+  };
+})();
