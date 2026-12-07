@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const data = window.SunDiverseData;
+  const data = window.SunAdminData;
   if (!data) return;
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -71,13 +71,16 @@
   const metricCard = (label, value, foot, icon, positive = false) =>
     `<article class="metric-card"><div class="metric-top"><span>${escapeHtml(label)}</span><span class="metric-icon"><i class="fa-solid ${iconForMetric[icon]}"></i></span></div><strong class="metric-value">${escapeHtml(value)}</strong><span class="metric-foot${positive ? " positive" : ""}">${escapeHtml(foot)}</span></article>`;
 
-  function showApp() {
+  async function showApp() {
+    await data.refresh();
     $("#adminLogin").hidden = true;
     $("#adminApp").hidden = false;
     renderAll();
   }
 
   function showLogin() {
+    data.clear();
+    for (const dialog of $$("dialog[open]")) dialog.close();
     $("#adminApp").hidden = true;
     $("#adminLogin").hidden = false;
   }
@@ -107,14 +110,14 @@
     const orders = data.getOrders();
     const quotes = data.getQuotes();
     const customers = data.getCustomers();
-    const revenue = orders
-      .filter((order) => order.status !== "cancelled")
+    const paidOrders = orders.filter((order) => order.payment?.status === "paid");
+    const revenue = paidOrders
       .reduce((sum, order) => sum + Number(order.total || 0), 0);
     $("#metricGrid").innerHTML = [
       metricCard(
-        "Order value",
+        "Paid order value",
         money(revenue),
-        `${orders.length} recorded order${orders.length === 1 ? "" : "s"}`,
+        `${paidOrders.length} confirmed payment${paidOrders.length === 1 ? "" : "s"}`,
         "revenue",
         true,
       ),
@@ -125,7 +128,7 @@
             (order) => !["completed", "cancelled"].includes(order.status),
           ).length,
         ),
-        "Awaiting fulfilment",
+        "Includes pending payments",
         "orders",
       ),
       metricCard(
@@ -147,30 +150,26 @@
     ].join("");
 
     const today = new Date();
-    const chartValues = Array.from({ length: 7 }, (_, index) => {
+    const range = Number($("#chartRange").value) || 7;
+    const chartValues = Array.from({ length: range }, (_, index) => {
       const date = new Date(today);
       date.setHours(0, 0, 0, 0);
-      date.setDate(date.getDate() - (6 - index));
+      date.setDate(date.getDate() - (range - 1 - index));
       const next = new Date(date);
       next.setDate(next.getDate() + 1);
-      return orders
-        .filter((order) => {
-          const createdAt = new Date(order.createdAt);
-          return (
-            order.status !== "cancelled" &&
-            createdAt >= date &&
-            createdAt < next
-          );
-        })
-        .reduce((sum, order) => sum + Number(order.total || 0), 0);
+      const value = paidOrders.filter(({ createdAt }) => {
+        const placed = new Date(createdAt);
+        return placed >= date && placed < next;
+      }).reduce((sum, order) => sum + Number(order.total || 0), 0);
+      return { date, value };
     });
-    const max = Math.max(...chartValues, 1);
-    $("#chartTotal").textContent = money(revenue);
-    $("#chartTrend").textContent = "Last 7 days";
+    const max = Math.max(...chartValues.map(({ value }) => value), 1);
+    $("#chartTotal").textContent = money(chartValues.reduce((total, { value }) => total + value, 0));
+    $("#chartTrend").textContent = `Last ${range} days · by order date`;
     $("#revenueChart").innerHTML = chartValues
       .map(
-        (value, index) =>
-          `<div class="chart-column"><div class="chart-bar" title="${money(value)}" style="height:${Math.max(3, (value / max) * 100)}%"></div><small>${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][index]}</small></div>`,
+        ({ date, value }, index) =>
+          `<div class="chart-column"><div class="chart-bar" title="${shortDate(date)} · ${money(value)}" style="height:${(value / max) * 100}%"></div><small>${range === 7 || index % 5 === 0 ? date.getDate() : ""}</small></div>`,
       )
       .join("");
 
@@ -208,7 +207,7 @@
           `<tr><td><strong>${escapeHtml(order.id)}</strong></td><td>${escapeHtml(order.customer.name)}</td><td><strong>${money(order.total)}</strong></td><td>${statusBadge(order.status)}</td></tr>`,
       )
       .join("");
-    const threshold = Number(data.getSettings().lowStockThreshold) || 8;
+    const threshold = Number(data.getSettings().lowStockThreshold ?? 8);
     const lowStock = data
       .getProducts()
       .filter(
@@ -324,7 +323,7 @@
   function renderAnalytics() {
     const orders = data
       .getOrders()
-      .filter((order) => order.status !== "cancelled");
+      .filter((order) => order.payment?.status === "paid");
     const products = data.getProducts();
     const revenue = orders.reduce(
       (sum, order) => sum + Number(order.total || 0),
@@ -341,12 +340,12 @@
         100
       : 0;
     $("#analyticsMetrics").innerHTML = [
-      metricCard("Order value", money(revenue), "Recorded activity", "revenue"),
-      metricCard("Units ordered", String(units), "Across all orders", "orders"),
+      metricCard("Paid order value", money(revenue), "Confirmed payments", "revenue"),
+      metricCard("Units ordered", String(units), "Across paid orders", "orders"),
       metricCard(
         "Average order",
         money(average),
-        "Excluding cancelled",
+        "Across paid orders",
         "customers",
       ),
       metricCard(
@@ -370,7 +369,7 @@
           ),
           value: productItems.reduce(
             (sum, item) =>
-              sum + Number(item.quantity || 0) * Number(item.price || 0),
+              sum + Number(item.quantity || 0) * Number(item.unitPrice ?? item.price ?? 0),
             0,
           ),
         };
@@ -416,7 +415,7 @@
     $("#orderNavCount").textContent =
       data
         .getOrders()
-        .filter((order) => ["new", "processing"].includes(order.status))
+        .filter((order) => ["paid", "paid_stock_review", "processing", "ready"].includes(order.status))
         .length || "";
     $("#quoteNavCount").textContent =
       data.getQuotes().filter((quote) => quote.status === "new").length || "";
@@ -487,70 +486,16 @@
     dialog.showModal();
   }
 
-  function saveProduct(form) {
+  async function saveProduct(form) {
     const values = Object.fromEntries(new FormData(form));
-    const existing = values.id ? data.getProduct(values.id) : null;
-    const price =
-      values.pricingMode === "retail" ? Number(values.retailPrice || 0) : null;
-    const colorValue = slugify(values.colorName || "colour");
-    const product = {
-      ...(existing || {}),
-      id: values.id || slugify(values.name),
-      createdAt: values.createdAt || undefined,
-      name: values.name.trim(),
-      sku: values.sku.trim(),
+    const existing = data.getProduct(values.id);
+    await data.saveProduct(values.id, {
+      ...values,
       slug: slugify(values.slug || values.name),
-      brand: values.brand.trim(),
-      category: values.category,
-      description: values.description.trim(),
-      images: [values.image.trim(), ...(existing?.images || []).slice(1)],
-      features: values.features
-        .split(",")
-        .map((item) => item.trim())
-        .filter(Boolean),
-      applications: existing?.applications || [
-        "Interior walls",
-        "Exterior walls",
-      ],
-      surfaceTypes: existing?.surfaceTypes || [
-        "Prepared plaster",
-        "Prepared masonry",
-      ],
-      specifications: existing?.specifications || {
-        "Pack size": values.sizeLabel,
-        Finish: values.finish,
-      },
-      coverage: existing?.coverage || null,
-      finish: values.finish.trim(),
-      environments: values.environments
-        .split(",")
-        .map((item) => item.trim())
-        .filter(Boolean),
-      coatingType: values.coatingType.trim(),
-      availableSizes: [
-        {
-          label: values.sizeLabel.trim(),
-          value: slugify(values.sizeLabel),
-          ...(price !== null ? { price } : {}),
-        },
-      ],
-      availableColors: [
-        {
-          name: values.colorName.trim(),
-          value: colorValue,
-          hex: values.colorHex,
-          image: values.image.trim(),
-        },
-      ],
-      customColorAvailable: existing?.customColorAvailable ?? true,
-      retailPrice: price,
-      pricingMode: values.pricingMode,
-      bulkQuoteAvailable: true,
-      minimumOrderQuantity: 1,
       stock: values.stock === "" ? null : Number(values.stock),
-      status: values.status,
-    };
-    data.saveProduct(product);
+      retailPrice: values.pricingMode === "retail" ? Number(values.retailPrice) : null,
+      version: existing?.updatedAt || null,
+    });
     $("#productDialog").close();
     renderProducts();
     renderNavCounts();
@@ -561,7 +506,7 @@
     const order = data.getOrders().find((item) => item.id === id);
     if (!order) return;
     $("#detailDialogContent").innerHTML =
-      `<div class="detail-content"><div class="dialog-heading" style="margin:-24px -24px 20px"><div><p class="eyebrow">Order</p><h2>${escapeHtml(order.id)}</h2></div><button class="icon-button" data-close-detail aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div><p>Placed ${shortDate(order.createdAt)} by ${escapeHtml(order.customer.name)}.</p><div class="detail-list"><div class="detail-row"><span>Customer</span><strong>${escapeHtml(order.customer.name)}<br>${escapeHtml(order.customer.email)}<br>${escapeHtml(order.customer.phone || "")}</strong></div><div class="detail-row"><span>Delivery</span><strong>${escapeHtml([order.delivery?.street, order.delivery?.city, order.delivery?.province, order.delivery?.postal].filter(Boolean).join(", "))}</strong></div>${order.items.map((item) => `<div class="detail-row"><span>${item.quantity} × product</span><strong>${escapeHtml(item.name)} · ${money(item.price * item.quantity)}</strong></div>`).join("")}<div class="detail-row"><span>Total</span><strong>${money(order.total)}</strong></div><div class="detail-row"><span>Status</span><select class="detail-select" data-order-status="${escapeHtml(order.id)}">${["new", "processing", "ready", "completed", "cancelled"].map((status) => `<option value="${status}" ${status === order.status ? "selected" : ""}>${status[0].toUpperCase() + status.slice(1)}</option>`).join("")}</select></div></div></div>`;
+      `<div class="detail-content"><div class="dialog-heading" style="margin:-24px -24px 20px"><div><p class="eyebrow">Order</p><h2>${escapeHtml(order.id)}</h2></div><button class="icon-button" data-close-detail aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div><p>Placed ${shortDate(order.createdAt)} by ${escapeHtml(order.customer.name)}.</p><div class="detail-list"><div class="detail-row"><span>Customer</span><strong>${escapeHtml(order.customer.name)}<br>${escapeHtml(order.customer.email)}<br>${escapeHtml(order.customer.phone || "")}</strong></div><div class="detail-row"><span>Delivery</span><strong>${escapeHtml([order.delivery?.street, order.delivery?.city, order.delivery?.province, order.delivery?.postal].filter(Boolean).join(", "))}</strong></div>${order.items.map((item) => `<div class="detail-row"><span>${item.quantity} × product</span><strong>${escapeHtml(item.name)} · ${money(item.lineTotal ?? (item.unitPrice ?? item.price) * item.quantity)}</strong></div>`).join("")}<div class="detail-row"><span>Total</span><strong>${money(order.total)}</strong></div><div class="detail-row"><span>Payment</span><strong>${statusBadge(order.payment?.status || "unpaid")}</strong></div><div class="detail-row"><span>Status</span><select class="detail-select" data-order-status="${escapeHtml(order.id)}">${[...new Set([order.status, "processing", "ready", "completed", "cancelled"])].map((status) => `<option value="${escapeHtml(status)}" ${status === order.status ? "selected" : ""}>${escapeHtml(status.replaceAll("_", " "))}</option>`).join("")}</select></div></div></div>`;
     $("#detailDialog").showModal();
   }
 
@@ -586,7 +531,11 @@
     return rows
       .map((row) =>
         row
-          .map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`)
+          .map((value) => {
+            const text = String(value ?? "");
+            const literal = typeof value === "string" && /^[\s]*[=+@-]/.test(text) ? "'" + text : text;
+            return `"${literal.replace(/"/g, '""')}"`;
+          })
           .join(","),
       )
       .join("\n");
@@ -614,7 +563,7 @@
         throw new Error(result.error || "Open the admin page through the Node server to sign in.");
       }
       adminLoginForm.reset();
-      showApp();
+      await showApp();
     } catch (error) {
       loginError.textContent = error.message;
     } finally {
@@ -733,21 +682,20 @@
     const file = imageFile.files[0];
     imagePath.required = !file;
     if (!productForm.reportValidity()) return;
-    if (!file) return saveProduct(productForm);
     button.disabled = true;
     productDialog.setAttribute("aria-busy", "true");
-    imageStatus.textContent = "Compressing and uploading image…";
+    imageStatus.textContent = file ? "Compressing and uploading image…" : "Saving product…";
     try {
-      const body = new FormData();
-      body.set("image", file);
-      const id = productForm.elements.namedItem("id").value;
-      if (id) body.set("productId", id);
-      const response = await fetch("/api/admin/images", { method: "POST", body });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.url) throw new Error(result.error || "The image could not be uploaded.");
-      imagePath.value = result.url;
-      saveProduct(productForm);
-      toast(result.attached ? "Compressed image updated in the storefront." : "Compressed image saved to the local product.");
+      if (file) {
+        const body = new FormData();
+        body.set("image", file);
+        const response = await fetch("/api/admin/images", { method: "POST", body });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.url) throw new Error(result.error || "The image could not be uploaded.");
+        imagePath.value = result.url;
+        imageFile.value = "";
+      }
+      await saveProduct(productForm);
     } catch (error) {
       imageStatus.textContent = error.message;
     } finally {
@@ -755,44 +703,53 @@
       button.disabled = false;
     }
   });
-  $("#detailDialog").addEventListener("change", (event) => {
-    if (event.target.matches("[data-order-status]")) {
-      data.updateOrderStatus(
-        event.target.dataset.orderStatus,
-        event.target.value,
-      );
-      renderOrders();
-      renderDashboard();
-      renderNavCounts();
-      toast("Order status updated.");
+  $("#detailDialog").addEventListener("change", async (event) => {
+    const select = event.target;
+    const { orderStatus, quoteStatus } = select.dataset;
+    if (!orderStatus && !quoteStatus) return;
+    const previous = orderStatus
+      ? data.getOrders().find((order) => order.id === orderStatus)?.status
+      : data.getQuotes().find((quote) => quote.id === quoteStatus)?.status;
+    if (orderStatus && select.value === "cancelled" &&
+        !confirm("Cancel this order? This does not refund payments or restock inventory.")) {
+      select.value = previous;
+      return;
     }
-    if (event.target.matches("[data-quote-status]")) {
-      data.updateQuoteStatus(
-        event.target.dataset.quoteStatus,
-        event.target.value,
-      );
-      renderQuotes();
-      renderDashboard();
-      renderNavCounts();
-      toast("Quote status updated.");
+    select.disabled = true;
+    try {
+      if (orderStatus) await data.updateOrderStatus(orderStatus, select.value);
+      else await data.updateQuoteStatus(quoteStatus, select.value);
+      renderAll();
+      toast(orderStatus ? "Order status updated." : "Quote status updated.");
+    } catch (error) {
+      select.value = previous;
+      toast(error.message);
+    } finally {
+      select.disabled = false;
     }
   });
 
-  $("#settingsForm").addEventListener("submit", (event) => {
+  $("#settingsForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
-    data.saveSettings({
-      businessName: form.businessName.value.trim(),
-      email: form.email.value.trim(),
-      phone: form.phone.value.trim(),
-      currency: form.currency.value,
-      lowStockThreshold: Number(form.lowStockThreshold.value),
-      orderNotifications: form.orderNotifications.checked,
-      quoteNotifications: form.quoteNotifications.checked,
-    });
-    $("#settingsStatus").textContent = "Settings saved.";
-    renderDashboard();
-    toast("Settings saved locally.");
+    const button = form.querySelector('[type="submit"]');
+    const feedback = $("#settingsStatus");
+    button.disabled = true;
+    try {
+      await data.saveSettings({
+        businessName: form.businessName.value.trim(),
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim(),
+        lowStockThreshold: Number(form.lowStockThreshold.value),
+        orderNotifications: form.orderNotifications.checked,
+        quoteNotifications: form.quoteNotifications.checked,
+      });
+      feedback.textContent = "Settings saved.";
+    } catch (error) {
+      feedback.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
   });
   $("#exportBackup").addEventListener("click", () =>
     download(
@@ -801,28 +758,6 @@
       "application/json",
     ),
   );
-  $("#importBackup").addEventListener("change", async (event) => {
-    const file = event.target.files[0];
-    if (!file) return;
-    try {
-      data.importAll(JSON.parse(await file.text()));
-      renderAll();
-      toast("Backup imported successfully.");
-    } catch (error) {
-      toast(error.message || "Could not import this backup.");
-    }
-    event.target.value = "";
-  });
-  $("#resetData").addEventListener("click", () => {
-    if (
-      !confirm(
-        "Reset all locally stored products, orders, quotes and settings?",
-      )
-    )
-      return;
-    data.resetData();
-    location.reload();
-  });
   $("#exportOrders").addEventListener("click", () =>
     download(
       "sun-diverse-orders.csv",
@@ -868,11 +803,24 @@
     ),
   );
 
-  window.addEventListener("sun-data-change", renderNavCounts);
+  window.addEventListener("sun-admin-expired", showLogin);
+  $("#chartRange").addEventListener("change", renderDashboard);
+  $("#refreshAdmin").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    try {
+      await data.refresh();
+      if (!$("#adminApp").hidden) renderAll();
+    } catch (error) {
+      toast(error.message);
+    } finally {
+      button.disabled = false;
+    }
+  });
   adminSubmit.disabled = true;
   adminRequest("session")
     .then((response) => response.ok ? response.json() : null)
-    .then((result) => { if (result?.account?.role === "admin") showApp(); })
-    .catch(() => {})
+    .then(async (result) => { if (result?.account?.role === "admin") await showApp(); })
+    .catch((error) => { loginError.textContent = error.message; })
     .finally(() => { adminSubmit.disabled = false; });
 })();

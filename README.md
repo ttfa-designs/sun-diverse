@@ -77,14 +77,11 @@ Use **Upload product image** in the admin product editor. The server turns JPEG,
 
 Start the Node server and open `admin.html`. Administrator accounts and sessions are stored in MongoDB, separately from customer accounts. To create an admin account, pass the email address to `node server/seed-admin.js` and provide the password through standard input. The seed command preserves existing accounts.
 
-The admin workspace still reads and writes its browser-local dataset. MongoDB holds the storefront catalogue, checkout orders, and submitted quotes. Connect the admin product, order, and quote screens to a protected API before using the dashboard to manage real orders.
+The admin workspace reads products, inventory, orders, quotes, customer activity and settings from the same MongoDB database as the storefront. Use the refresh button to load new activity. Product edits, fulfilment status, quote status and settings are saved through administrator-only routes. The JSON export is read-only. Old browser-local records are not imported, and export does not include account credentials. Cancelling an order does not issue a refund or restock inventory.
 
 ### Production migration
 
-Browser-local persistence is isolated in `assets/js/shop/data-service.js`. The
-admin and storefront consume `window.SunDiverseData`; replace that adapter with
-an API-backed implementation exposing the same methods. The UI does not need to
-be rebuilt.
+The storefront retains a browser-local cart and fallback catalogue for static previews. For live operation the Node server and MongoDB provide the catalogue and order processing.
 
 Before production launch:
 

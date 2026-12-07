@@ -112,6 +112,7 @@ app.post('/api/admin/images', requireImageAdmin, upload.single('image'), asyncRo
   }
   response.status(201).json({ ...image, attached });
 }));
+app.use('/api/admin', require('./admin-commerce'));
 
 app.get('/api/images/:id', asyncRoute(async (request, response) => {
   if (!ObjectId.isValid(request.params.id)) return response.sendStatus(404);

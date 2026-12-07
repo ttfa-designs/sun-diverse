@@ -4,3 +4,9 @@ node_modules/
 .env.*
 npm-debug.log*
 .DS_Store
+
+# Local browser-test screenshots
+.playwright-mcp/
+
+# Theme upload package (rebuilt from wordpress/sun-diverse-child)
+wordpress/*.zip

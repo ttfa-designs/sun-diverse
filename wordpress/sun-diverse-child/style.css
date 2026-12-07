@@ -1,0 +1,12 @@
+/*
+Theme Name:   Sun Diverse Child
+Theme URI:    https://sundiversegroup.co.za/
+Description:  OceanWP child theme carrying the Sun Diverse redesign for every front-end page: homepage, shop, products, cart, checkout, My Account, the inner pages, the generated location pages, blog, search and 404.
+Author:       Sun Diverse Group
+Template:     oceanwp
+Version:      0.8.3
+Requires PHP: 7.4
+Text Domain:  sun-diverse-child
+*/
+
+/* Styles for redesigned pages live in assets/css and load only on those pages. */

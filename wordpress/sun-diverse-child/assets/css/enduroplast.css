@@ -1,0 +1,66 @@
+/* Enduroplast catalogue branding, sampled from the supplied logo. */
+.enduroplast-shop {
+  --enduroplast-blue: #142f42;
+  --maroon: var(--enduroplast-blue);
+  --maroon-dark: #0c202e;
+  --maroon-soft: #3e6078;
+  --ink: #172f40;
+  --muted: #637581;
+  --line: #dfe6eb;
+  --cream: #f5f8fa;
+  --footer: #0c202e;
+  --shop-warm: #eef3f6;
+  --shop-ink: #172f40;
+  background: #f9fbfc;
+}
+.enduroplast-shop .topbar { background: var(--enduroplast-blue); color: #edf3f7; }
+.enduroplast-shop .shop-hero {
+  background-image: linear-gradient(90deg, #142f42ed 0 43%, #142f4266), url('../images/company-coatings.jpg');
+}
+.enduroplast-shop .shop-hero p:not(.section-kicker),
+.enduroplast-shop .section-kicker.light { color: #e0eaf1; }
+.enduroplast-shop .shop-trust i { color: var(--enduroplast-blue); }
+.enduroplast-shop .shop-search input:focus,
+.enduroplast-shop .select-control:focus { box-shadow: 0 0 0 3px #142f421a; }
+.enduroplast-shop .shop-card:hover { box-shadow: 0 18px 40px #142f4214; }
+.enduroplast-shop .qty-control button:hover:not(:disabled) { background: var(--shop-warm); }
+
+.enduroplast-shop {
+  --auth-maroon: var(--enduroplast-blue);
+  --auth-maroon-dark: var(--maroon-dark);
+  --auth-cream: #f1f5f8;
+  --auth-ink: var(--ink);
+  --auth-muted: var(--muted);
+  --auth-line: var(--line);
+}
+.enduroplast-shop .footer-logo .logo-image { mix-blend-mode: normal; filter: brightness(0) invert(1); }
+.enduroplast-shop .field input:focus,
+.enduroplast-shop .field select:focus,
+.enduroplast-shop .field textarea:focus { box-shadow: 0 0 0 3px #142f421a; }
+.enduroplast-shop .size-option[aria-pressed=true] { background: var(--shop-warm); }
+.enduroplast-shop .auth-story__shade {
+  background: linear-gradient(180deg, #142f4266, #142f4233 32%, #0c202ee0), linear-gradient(90deg, #142f424d, transparent 58%);
+}
+.enduroplast-shop .auth-eyebrow { color: #c9dce9; }
+.enduroplast-shop .auth-panel,
+.enduroplast-shop .recovery-dialog { background: var(--auth-cream); }
+.enduroplast-shop .account-switch { background: #e3ebf1; }
+.enduroplast-shop .form-field input:focus { box-shadow: 0 0 0 3px #142f421a; }
+.enduroplast-shop .auth-panel__home img { height: auto; }
+.enduroplast-admin { --maroon-soft: #e8f0f5; --canvas: #f5f8fa; }
+.enduroplast-admin .admin-login__brand {
+  background: linear-gradient(145deg, #0c202eeb, #142f42d9), url('../images/company-coatings.jpg') center/cover;
+}
+.enduroplast-admin .sidebar { background: var(--maroon-dark); }
+.enduroplast-admin .chart-bar { background: linear-gradient(#3e6078, var(--enduroplast-blue)); }
+.enduroplast-admin .login-card input:focus,
+.enduroplast-admin .form-grid input:focus,
+.enduroplast-admin .form-grid select:focus,
+.enduroplast-admin .form-grid textarea:focus,
+.enduroplast-admin .table-toolbar input:focus { box-shadow: 0 0 0 3px #142f421a; }
+
+.enduroplast-shop .login-success__icon,
+.enduroplast-shop .dialog-icon,
+.enduroplast-shop.auth-body .secondary-action,
+.enduroplast-shop .text-button { border-color: #142f4259; }
+.enduroplast-shop.auth-body :is(button, a, input):focus-visible { outline-color: #142f4247; }

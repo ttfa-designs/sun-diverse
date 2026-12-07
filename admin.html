@@ -11,8 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="admin.css">
-  <script src="assets/js/shop/shop-data.js" defer></script>
-  <script src="assets/js/shop/data-service.js" defer></script>
+  <script src="assets/js/admin/admin-data.js" defer></script>
   <script src="assets/js/admin/admin.js" defer></script>
   <link rel="stylesheet" href="enduroplast.css">
 </head>
@@ -63,7 +62,7 @@
       <header class="admin-topbar">
         <button class="mobile-menu" id="adminMenu" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
         <div class="global-search"><i class="fa-solid fa-magnifying-glass"></i><input id="globalSearch" type="search" placeholder="Search products, orders or customers" aria-label="Search admin records"><kbd>⌘ K</kbd></div>
-        <div class="topbar-actions"><span class="storage-pill"><i class="fa-solid fa-database"></i> Local storage</span><button class="icon-button" id="notificationButton" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span></span></button><button class="avatar avatar-button" data-view-shortcut="settings">SA</button></div>
+        <div class="topbar-actions"><span class="storage-pill"><i class="fa-solid fa-database"></i> Live MongoDB</span><button class="icon-button" id="refreshAdmin" type="button" aria-label="Refresh live data" title="Refresh live data"><i class="fa-solid fa-rotate"></i></button><button class="icon-button" id="notificationButton" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span></span></button><button class="avatar avatar-button" data-view-shortcut="settings">SA</button></div>
       </header>
 
       <main class="admin-main">
@@ -87,7 +86,7 @@
 
         <section class="admin-view" data-view-panel="orders">
           <div class="page-heading"><div><p class="eyebrow">Sales</p><h1>Orders</h1><p>Review customer orders and update fulfilment status.</p></div><button class="secondary-button" id="exportOrders"><i class="fa-solid fa-download"></i> Export CSV</button></div>
-          <div class="panel table-panel"><div class="table-toolbar"><div class="toolbar-search"><i class="fa-solid fa-magnifying-glass"></i><input data-table-search="orders" type="search" placeholder="Search order or customer"></div><select data-status-filter="orders"><option value="all">All statuses</option><option value="new">New</option><option value="processing">Processing</option><option value="ready">Ready</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select><span class="table-count" id="orderCount"></span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="ordersTable"></tbody></table></div></div>
+          <div class="panel table-panel"><div class="table-toolbar"><div class="toolbar-search"><i class="fa-solid fa-magnifying-glass"></i><input data-table-search="orders" type="search" placeholder="Search order or customer"></div><select data-status-filter="orders"><option value="all">All statuses</option><option value="awaiting_payment">Awaiting payment</option><option value="paid">Paid</option><option value="paid_stock_review">Paid · stock review</option><option value="processing">Processing</option><option value="ready">Ready</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select><span class="table-count" id="orderCount"></span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="ordersTable"></tbody></table></div></div>
         </section>
 
         <section class="admin-view" data-view-panel="quotes">
@@ -107,11 +106,11 @@
         </section>
 
         <section class="admin-view" data-view-panel="settings">
-          <div class="page-heading"><div><p class="eyebrow">Configuration</p><h1>Settings</h1><p>Business details, notifications and local data tools.</p></div></div>
+          <div class="page-heading"><div><p class="eyebrow">Configuration</p><h1>Settings</h1><p>Business details, notifications and data export.</p></div></div>
           <form class="settings-grid" id="settingsForm">
             <section class="panel settings-card"><div class="panel-heading"><div><h2>Business profile</h2><p>Used throughout the admin workspace.</p></div></div><div class="form-grid"><label>Business name<input name="businessName" required></label><label>Support email<input name="email" type="email" required></label><label>Phone number<input name="phone" required></label><label>Currency<select name="currency"><option value="ZAR">South African rand (ZAR)</option></select></label><label>Low-stock threshold<input name="lowStockThreshold" type="number" min="0" required></label></div></section>
             <section class="panel settings-card"><div class="panel-heading"><div><h2>Notifications</h2><p>Choose which events should be highlighted.</p></div></div><label class="switch-row"><span><strong>New order alerts</strong><small>Highlight new storefront orders.</small></span><input name="orderNotifications" type="checkbox" role="switch"></label><label class="switch-row"><span><strong>Quote request alerts</strong><small>Highlight incoming project enquiries.</small></span><input name="quoteNotifications" type="checkbox" role="switch"></label></section>
-            <section class="panel settings-card data-tools"><div class="panel-heading"><div><h2>Data and migration</h2><p>Move or restore the entire local dataset.</p></div></div><div class="tool-actions"><button class="secondary-button" id="exportBackup" type="button"><i class="fa-solid fa-download"></i> Export JSON backup</button><label class="secondary-button file-button"><i class="fa-solid fa-upload"></i> Import backup<input id="importBackup" type="file" accept="application/json"></label><button class="danger-button" id="resetData" type="button"><i class="fa-solid fa-rotate-left"></i> Reset local data</button></div><p class="migration-note"><i class="fa-solid fa-code-branch"></i> Data access is isolated to <code>data-service.js</code>. The admin and storefront consume the same service contract.</p></section>
+            <section class="panel settings-card data-tools"><div class="panel-heading"><div><h2>Data export</h2><p>Download a snapshot of the live records.</p></div></div><div class="tool-actions"><button class="secondary-button" id="exportBackup" type="button"><i class="fa-solid fa-download"></i> Export JSON</button></div></section>
             <div class="settings-save"><span id="settingsStatus" role="status"></span><button class="primary-button" type="submit">Save settings</button></div>
           </form>
         </section>

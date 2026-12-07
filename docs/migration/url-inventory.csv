@@ -1,0 +1,11 @@
+url,page_type,evidence,migration_action,verified_http_status
+https://sundiversegroup.co.za/,home,HTTP response and Rank Math sitemap,preserve,200
+https://sundiversegroup.co.za/shop/,shop,HTTP response and Rank Math sitemap,preserve,200
+https://sundiversegroup.co.za/product/sdg-glamour-coat-multi-grey/,product,HTTP response and Rank Math sitemap,preserve and reconcile SKU,200
+https://sundiversegroup.co.za/gamazine-factory-in-johannesburg/,location,HTTP response and Rank Math sitemap,preserve pending Search Console review,200
+https://sundiversegroup.co.za/gamazine-factory-pretoria/,location,HTTP response and Rank Math sitemap,preserve pending Search Console review,200
+https://sundiversegroup.co.za/gamezine-paint-johannesburg/,location,HTTP response and Rank Math sitemap,preserve pending Search Console review,200
+https://sundiversegroup.co.za/gamazine-paint-prices-in-south-africa/,buying guide,HTTP response and Rank Math sitemap,preserve,200
+https://sundiversegroup.co.za/20l-gamazine-prices-south-africa/,buying guide,HTTP response and Rank Math sitemap,preserve,200
+https://sundiversegroup.co.za/gamazine-paint-colours-south-africa/,colour guide,HTTP response and Rank Math sitemap,preserve,200
+https://sundiversegroup.co.za/glamour-coat-south-africa/,range guide,HTTP response and Rank Math sitemap,preserve,200
