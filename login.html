@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#142f42">
-  <meta name="description" content="Sign in to your Sun Diverse customer or trade account.">
+  <meta name="description" content="Sign in to your Sun Diverse account.">
   <title>Sign in | Enduraplast</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,19 +53,12 @@
         <div id="loginView">
           <p class="auth-kicker">Account access</p>
           <h2 id="loginTitle">Welcome back</h2>
-          <p class="auth-lead" id="accountDescription">Sign in to continue shopping and planning your project.</p>
+          <p class="auth-lead">Sign in to continue shopping and planning your project.</p>
 
-          <div class="account-switch" role="group" aria-label="Choose account type">
-            <button class="account-switch__button is-active" type="button" data-account-type="customer" aria-pressed="true">Customer</button>
-            <button class="account-switch__button" type="button" data-account-type="trade" aria-pressed="false">Trade account</button>
-          </div>
-
-          <form id="loginForm" class="login-form" novalidate>
-            <input type="hidden" id="accountType" name="accountType" value="customer">
-
+          <form id="loginForm" class="login-form" method="post" novalidate>
             <div class="form-field">
               <label for="loginEmail">Email address</label>
-              <input id="loginEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.co.za" aria-describedby="emailError" required>
+              <input id="loginEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="emailError" required>
               <p class="field-error" id="emailError" aria-live="polite"></p>
             </div>
 
@@ -96,8 +89,13 @@
           </form>
 
           <div class="auth-secondary">
-            <p>Need a trade account?</p>
-            <a href="quote.html">Request trade access <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <p>New to Sun Diverse?</p>
+            <a href="signup.html">Create an account <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+
+          <div class="auth-secondary auth-secondary--compact">
+            <p>Industry professional?</p>
+            <a href="contact.html?service=Trade%20account%20application#quoteForm">Request a trade account <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
 
           <p class="auth-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Keep your account details private and sign out on shared devices.</p>
@@ -112,7 +110,8 @@
             <a class="auth-submit" href="shop.html"><span>Continue shopping</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             <a class="secondary-action" href="quote.html">Prepare a project quote</a>
           </div>
-          <button class="text-button" id="useAnotherAccount" type="button">Use another account</button>
+          <button class="text-button" id="useAnotherAccount" type="button">Sign out</button>
+          <p class="form-status" id="sessionStatus" role="status"></p>
         </section>
       </div>
 
@@ -121,23 +120,17 @@
   </main>
 
   <dialog class="recovery-dialog" id="recoveryDialog" aria-labelledby="recoveryTitle">
-    <form class="recovery-form" id="recoveryForm" method="dialog" novalidate>
+    <div class="recovery-form">
       <button class="dialog-close" id="closeRecovery" type="button" aria-label="Close password recovery"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       <span class="dialog-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
       <p class="auth-kicker">Account recovery</p>
       <h2 id="recoveryTitle">Reset your password</h2>
-      <p>Enter your email and we will prepare the recovery request.</p>
-      <div class="form-field">
-        <label for="recoveryEmail">Email address</label>
-        <input id="recoveryEmail" name="recoveryEmail" type="email" autocomplete="email" placeholder="you@company.co.za" required>
-        <p class="field-error" id="recoveryError" aria-live="polite"></p>
-      </div>
-      <button class="auth-submit" type="submit"><span>Prepare reset request</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-      <p class="form-status" id="recoveryStatus" aria-live="polite"></p>
-    </form>
+      <p>Contact Sun Diverse for help recovering access to your account.</p>
+      <a class="auth-submit" href="contact.html"><span>Contact support</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
   </dialog>
 
-  <script src="script.js"></script>
-  <script src="login.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/account/login.js"></script>
 </body>
 </html>

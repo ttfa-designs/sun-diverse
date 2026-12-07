@@ -1,17 +1,18 @@
 (() => {
   'use strict';
   const { config } = window.SUN_SHOP;
-  const products = window.SunDiverseData?.catalogue() || window.SUN_SHOP.products;
+  let products = window.SunDiverseData?.catalogue() || window.SUN_SHOP.products;
   const money = (value) => new Intl.NumberFormat('en-ZA', { style: 'currency', currency: config.currency, maximumFractionDigits: 0 }).format(value);
   const escapeHtml = (value = '') => String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]);
   const getProduct = (slugOrId) => products.find((p) => p.slug === slugOrId || p.id === slugOrId);
   const safeCart = () => { try { return JSON.parse(localStorage.getItem(config.storageKey)) || []; } catch { return []; } };
-  // Discard retired products and package options so invisible lines cannot affect totals.
-  let cart = safeCart().filter((item) => {
-    const product = getProduct(item.productId);
-    return product?.pricingMode === 'retail' && product.availableSizes.some((size) => size.value === item.size);
-  });
-  const saveCart = () => { localStorage.setItem(config.storageKey, JSON.stringify(cart)); renderCart(); };
+  let cart = safeCart();
+  let renderCheckoutCart = () => {};
+  const saveCart = () => {
+    localStorage.setItem(config.storageKey, JSON.stringify(cart));
+    renderCart();
+    renderCheckoutCart();
+  };
   const cartKey = (item) => `${item.productId}:${item.color}:${item.size}`;
   const subtotal = () => cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const toast = (message) => {
@@ -32,7 +33,8 @@
   function cartMarkup() {
     if (!cart.length) return `<div class="cart-empty"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i><strong>Your cart is ready when you are.</strong><p>Explore our standard colours and available products.</p><a class="btn btn-maroon" href="shop.html">Explore products</a></div>`;
     return cart.map((item) => {
-      const product = getProduct(item.productId); if (!product) return '';
+      const product = getProduct(item.productId);
+      if (!product) return `<article class="cart-line" data-cart-key="${escapeHtml(cartKey(item))}"><p>This product is no longer available.</p><button type="button" class="remove-line" data-cart-action="remove">Remove</button></article>`;
       const color = product.availableColors.find((c) => c.value === item.color)?.name || item.color;
       const size = product.availableSizes.find((s) => s.value === item.size)?.label || item.size;
       return `<article class="cart-line" data-cart-key="${escapeHtml(cartKey(item))}"><div class="cart-line-image"><img src="${product.images[0]}" alt=""></div><div class="cart-line-details"><h3>${escapeHtml(product.name)}</h3><p>${escapeHtml(color)} · ${escapeHtml(size)}</p><div class="qty-control"><button type="button" data-cart-action="minus" aria-label="Decrease quantity" ${item.quantity <= 1 ? 'disabled' : ''}>−</button><input type="number" min="1" max="999" step="1" value="${item.quantity}" inputmode="numeric" aria-label="Quantity"><button type="button" data-cart-action="plus" aria-label="Increase quantity">+</button></div></div><div class="cart-line-total"><strong>${money(item.price * item.quantity)}</strong><button type="button" class="remove-line" data-cart-action="remove" aria-label="Remove ${escapeHtml(product.name)}"><i class="fa-solid fa-trash-can"></i></button></div></article>`;
@@ -79,6 +81,15 @@
     const grid = document.getElementById('shopGrid'); if (!grid) return;
     const state = { search: new URLSearchParams(location.search).get('q') || '', category: [], environment: [], coating: [], availability: [], purchase: [], sort: 'name' };
     const search = document.getElementById('catalogueSearch'); search.value = state.search;
+    for (const [filter, field] of [['category', 'category'], ['coating', 'coatingType']]) {
+      const group = document.querySelector(`[data-filter="${filter}"]`)?.closest('.filter-group');
+      if (!group) continue;
+      group.querySelectorAll('.filter-option').forEach((option) => option.remove());
+      const values = [...new Set(products.map((product) => product[field]).filter(Boolean))].sort();
+      group.insertAdjacentHTML('beforeend', values.map((value) =>
+        `<label class="filter-option"><input type="checkbox" data-filter="${filter}" value="${escapeHtml(value)}"> ${escapeHtml(value)}</label>`
+      ).join(''));
+    }
     function filtered() {
       let result = products.filter((p) => {
         const haystack = `${p.name} ${p.brand} ${p.category} ${p.description} ${p.features.join(' ')}`.toLowerCase();
@@ -113,7 +124,12 @@
 
   function initProduct() {
     const root = document.getElementById('productDetail'); if (!root) return;
-    const product = getProduct(new URLSearchParams(location.search).get('product')) || products[0];
+    const requested = new URLSearchParams(location.search).get('product');
+    const product = requested ? getProduct(requested) : products[0];
+    if (!product) {
+      root.innerHTML = '<div class="empty-results"><h1>Product unavailable</h1><a href="shop.html">Browse the shop</a></div>';
+      return;
+    }
     document.title = `${product.name} | Enduraplast`;
     let selectedColor = product.availableColors[0].value, selectedSize = product.availableSizes[0].value, quantity = 1;
     const quoteUrl = () => `quote.html?product=${encodeURIComponent(product.id)}&color=${encodeURIComponent(selectedColor)}&size=${encodeURIComponent(selectedSize)}&quantity=${quantity}`;
@@ -148,22 +164,36 @@
   function initQuote() {
     const form = document.getElementById('projectQuoteForm'); if (!form) return;
     const params = new URLSearchParams(location.search); const selected = getProduct(params.get('product')) || products[0];
+    if (!selected) {
+      form.innerHTML = '<p>No products are available for quotation. <a href="contact.html">Contact us about your project</a>.</p>';
+      return;
+    }
     const list = document.getElementById('quoteProducts'); let rows = [{ product: selected.id, quantity: Math.max(1, Number(params.get('quantity')) || 1) }];
     const renderRows = () => { list.innerHTML = rows.map((r, i) => `<div class="quote-product-row" data-row="${i}"><select class="select-control" aria-label="Product">${products.map((p) => `<option value="${p.id}" ${p.id === r.product ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}</select><input class="select-control" type="number" min="1" value="${r.quantity}" aria-label="Estimated quantity"><button class="icon-button" type="button" data-remove-row aria-label="Remove product" ${rows.length === 1 ? 'disabled' : ''}><i class="fa-solid fa-trash-can"></i></button></div>`).join(''); };
     renderRows();
     document.getElementById('addQuoteProduct').addEventListener('click', () => { rows.push({ product: products[0].id, quantity: 1 }); renderRows(); });
     list.addEventListener('click', (e) => { const row = e.target.closest('[data-row]'); if (e.target.closest('[data-remove-row]') && rows.length > 1) { rows.splice(Number(row.dataset.row), 1); renderRows(); } });
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault(); if (!validateForm(form)) { form.querySelector(':invalid')?.focus(); return; }
       rows = [...list.querySelectorAll('[data-row]')].map((row) => ({ product: row.querySelector('select').value, quantity: Math.max(1, Number(row.querySelector('input').value) || 1) }));
       const formData = new FormData(form);
-      const quote = window.SunDiverseData?.createQuote({
-        customer: { name: formData.get('name'), company: formData.get('company'), email: formData.get('email'), phone: formData.get('phone'), type: formData.get('customerType') },
-        location: formData.get('location'),
-        products: rows.map((row) => ({ productId: row.product, name: getProduct(row.product).name, quantity: row.quantity })),
-        colour: formData.get('colour'), size: formData.get('size'), project: formData.get('project'), requirements: formData.get('requirements'),
-      });
-      const summary = ['ENDURAPLAST — QUOTATION REQUEST', quote ? `Reference: ${quote.id}` : '', '', `Customer: ${formData.get('name')}`, `Company: ${formData.get('company') || 'Not supplied'}`, `Email: ${formData.get('email')}`, `Contact: ${formData.get('phone')}`, `Customer type: ${formData.get('customerType')}`, `Project location: ${formData.get('location')}`, '', 'PRODUCTS', ...rows.map((r) => `• ${getProduct(r.product).name} — estimated quantity ${r.quantity}`), `Colour: ${formData.get('colour') || 'To be confirmed'}`, `Package size: ${formData.get('size') || 'To be confirmed'}`, '', `Project: ${formData.get('project')}`, `Additional requirements: ${formData.get('requirements') || 'None supplied'}`, '', 'This request was saved on this device and is visible in the admin panel.'].join('\n');
+      const submitButton = form.querySelector('[type="submit"]');
+      submitButton.disabled = true; submitButton.textContent = 'Sending request…';
+      let quote;
+      try {
+        const response = await fetch('/api/quotes', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({
+          customer: { name: formData.get('name'), company: formData.get('company'), email: formData.get('email'), phone: formData.get('phone'), type: formData.get('customerType') },
+          location: formData.get('location'), products: rows.map((row) => ({ productId: row.product, quantity: row.quantity })),
+          colour: formData.get('colour'), size: formData.get('size'), project: formData.get('project'), requirements: formData.get('requirements'),
+        }) });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'The request could not be sent.');
+        quote = result;
+      } catch (error) {
+        toast(error.message); submitButton.disabled = false; submitButton.textContent = 'Send quotation request →'; return;
+      }
+      submitButton.textContent = 'Request sent';
+      const summary = ['ENDURAPLAST — QUOTATION REQUEST', `Reference: ${quote.id}`, '', `Customer: ${formData.get('name')}`, `Company: ${formData.get('company') || 'Not supplied'}`, `Email: ${formData.get('email')}`, `Contact: ${formData.get('phone')}`, `Customer type: ${formData.get('customerType')}`, `Project location: ${formData.get('location')}`, '', 'PRODUCTS', ...rows.map((r) => `• ${getProduct(r.product).name} — estimated quantity ${r.quantity}`), `Colour: ${formData.get('colour') || 'To be confirmed'}`, `Package size: ${formData.get('size') || 'To be confirmed'}`, '', `Project: ${formData.get('project')}`, `Additional requirements: ${formData.get('requirements') || 'None supplied'}`, '', 'This request was sent securely to Sun Diverse Group.'].join('\n');
       document.getElementById('quoteSummaryText').textContent = summary; document.getElementById('quoteResult').hidden = false; document.getElementById('quoteResult').scrollIntoView({ behavior: 'smooth' });
     });
     document.getElementById('copyQuote').addEventListener('click', async () => { await navigator.clipboard.writeText(document.getElementById('quoteSummaryText').textContent); toast('Quotation summary copied.'); });
@@ -175,14 +205,115 @@
 
   function initCheckout() {
     const form = document.getElementById('checkoutForm'); if (!form) return;
+    const returnParams = new URLSearchParams(location.search);
+    const returnedOrder = returnParams.get('order');
+    const paymentReturn = returnParams.get('payment');
+    if (returnedOrder && ['success', 'pending', 'cancelled'].includes(paymentReturn)) {
+      const heading = paymentReturn === 'cancelled' ? 'Payment cancelled' : paymentReturn === 'pending' ? 'Payment is pending' : 'Thank you — we are confirming payment';
+      const detail = paymentReturn === 'cancelled'
+        ? 'Your order has not been marked as paid. You can return to the shop and try again.'
+        : 'Bob Pay has returned you to the store. We will update the order as soon as the secure payment notification is verified.';
+      document.getElementById('checkoutMain').innerHTML = `<div class="confirmation"><i class="fa-solid ${paymentReturn === 'cancelled' ? 'fa-circle-xmark' : 'fa-circle-check'}"></i><h2>${heading}</h2><p>Order <strong>${escapeHtml(returnedOrder)}</strong>. ${detail}</p><p id="paymentStatus" role="status">Checking the latest status…</p><a class="btn btn-maroon" href="shop.html">Return to the shop</a></div>`;
+      document.getElementById('checkoutAside').hidden = true;
+      fetch(`/api/orders/${encodeURIComponent(returnedOrder)}/payment-status`, { headers: { accept: 'application/json' } })
+        .then((response) => response.ok ? response.json() : Promise.reject(new Error('Status unavailable')))
+        .then((result) => {
+          document.getElementById('paymentStatus').textContent = result.paymentStatus === 'paid'
+            ? (result.status === 'paid_stock_review' ? 'Payment confirmed. We need to review stock before fulfilling your order.' : 'Payment confirmed. Your order is now paid.')
+            : `Current payment status: ${result.paymentStatus.replaceAll('_', ' ')}. Refresh to check again.`;
+          if (result.paymentStatus !== 'paid') return;
+          const key = `sun-checkout:${returnedOrder}`;
+          if (sessionStorage.getItem(key) === JSON.stringify(cart.map(({ productId, color, size, quantity }) => ({ productId, color, size, quantity })))) {
+            cart = [];
+            saveCart();
+          }
+          sessionStorage.removeItem(key);
+        })
+        .catch(() => { document.getElementById('paymentStatus').textContent = 'We could not refresh the status. Please keep your order reference for support.'; });
+      return;
+    }
     if (!cart.length) { document.getElementById('checkoutMain').innerHTML = `<div class="cart-empty"><i class="fa-solid fa-basket-shopping"></i><h2>Your cart is empty</h2><a class="btn btn-maroon" href="shop.html">Continue shopping</a></div>`; document.getElementById('checkoutAside').hidden = true; return; }
-    let step = 1; let completedOrder = null; const renderSummary = () => { document.getElementById('checkoutSummary').innerHTML = cart.map((item) => `<div class="summary-line"><span>${escapeHtml(getProduct(item.productId).name)} × ${item.quantity}</span><strong>${money(item.price * item.quantity)}</strong></div>`).join('') + `<div class="summary-line"><span>Delivery</span><strong>Not calculated</strong></div><div class="summary-total"><span>Subtotal</span><span>${money(subtotal())}</span></div>`; };
-    const showStep = () => { document.querySelectorAll('.checkout-step').forEach((el) => { el.hidden = Number(el.dataset.step) !== step; }); document.querySelectorAll('.step').forEach((el, i) => el.classList.toggle('active', i < step)); document.getElementById('checkoutBack').hidden = step === 1 || step === 4; document.getElementById('checkoutNext').hidden = step === 4; document.getElementById('checkoutNext').textContent = step === 3 ? 'Submit order request' : 'Continue'; };
-    document.getElementById('checkoutNext').addEventListener('click', () => { const current = document.querySelector(`.checkout-step[data-step="${step}"]`); if (step > 1 && step < 4 && !validateForm(current)) { current.querySelector(':invalid')?.focus(); return; } if (step === 3 && !completedOrder) { const formData = new FormData(form); completedOrder = window.SunDiverseData?.createOrder({ customer: { name: formData.get('name'), email: formData.get('email'), phone: formData.get('phone'), company: formData.get('company') }, delivery: { street: formData.get('street'), city: formData.get('city'), province: formData.get('province'), postal: formData.get('postal'), instructions: formData.get('instructions') }, items: cart.map((item) => ({ ...item, name: getProduct(item.productId)?.name || item.productId })), total: subtotal() }); const confirmation = document.querySelector('.confirmation p'); if (completedOrder && confirmation) confirmation.innerHTML = `Order request <strong>${escapeHtml(completedOrder.id)}</strong> was saved on this device and is now visible in the admin panel. No payment was processed or information transmitted.`; cart = []; saveCart(); } step = Math.min(4, step + 1); showStep(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    const customerStep = form.querySelector('[data-step="2"] .form-section');
+    customerStep.querySelector('h2').insertAdjacentHTML('afterend',
+      '<p id="checkoutAccountHint" class="form-note" aria-live="polite"><a href="login.html?next=checkout">Sign in</a> or <a href="signup.html?next=checkout">create an account</a> to use saved contact details. You can also continue as a guest.</p>');
+    const edited = new Set();
+    for (const name of ['name', 'email', 'phone']) {
+      form.elements.namedItem(name).addEventListener('input', () => edited.add(name));
+    }
+    fetch('/api/auth/session', { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(5000) })
+      .then((response) => response.ok ? response.json() : null)
+      .then((result) => {
+        const account = result?.account;
+        if (!account) return;
+        const details = { name: [account.firstName, account.lastName].filter(Boolean).join(' '), email: account.email, phone: account.phone };
+        for (const [name, value] of Object.entries(details)) {
+          const field = form.elements.namedItem(name);
+          if (!edited.has(name) && !field.value && value) field.value = value;
+        }
+        document.getElementById('checkoutAccountHint').textContent = 'Signed in. Review your contact details and edit them for this order if needed.';
+      })
+      .catch(() => {});
+
+    let step = 1;
+    const button = document.getElementById('checkoutNext');
+    const backButton = document.getElementById('checkoutBack');
+    const cartReview = document.getElementById('checkoutCartMessage');
+    cartReview.innerHTML = 'Review your quantities in the order summary. <button class="custom-colour-link cart-link" type="button">Edit cart</button>';
+    renderCheckoutCart = () => {
+      document.getElementById('checkoutSummary').innerHTML = cart.map((item) =>
+        `<div class="summary-line"><span>${escapeHtml(getProduct(item.productId)?.name || 'Unavailable product')} × ${item.quantity}</span><strong>${money(item.price * item.quantity)}</strong></div>`
+      ).join('') + `<div class="summary-line"><span>Delivery</span><strong>Not calculated</strong></div><div class="summary-total"><span>Subtotal</span><span>${money(subtotal())}</span></div>`;
+      if (!cart.length) step = 1;
+      button.disabled = !cart.length || cart.some((item) => !getProduct(item.productId));
+      if (!cart.length) showStep();
+    };
+    const showStep = () => { document.querySelectorAll('.checkout-step').forEach((el) => { el.hidden = Number(el.dataset.step) !== step; }); document.querySelectorAll('.step').forEach((el, i) => el.classList.toggle('active', i < step)); document.getElementById('checkoutBack').hidden = step === 1 || step === 4; document.getElementById('checkoutNext').hidden = step === 4; document.getElementById('checkoutNext').textContent = step === 3 ? 'Pay securely with Bob Pay' : 'Continue'; };
+    document.getElementById('checkoutNext').addEventListener('click', async () => {
+      const current = document.querySelector(`.checkout-step[data-step="${step}"]`);
+      if (step > 1 && step < 4 && !validateForm(current)) { current.querySelector(':invalid')?.focus(); return; }
+      if (step !== 3) { step = Math.min(3, step + 1); showStep(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      const note = current.querySelector('.form-note');
+      button.disabled = true; backButton.disabled = true;
+      button.textContent = 'Opening Bob Pay…';
+      try {
+        const formData = new FormData(form);
+        const items = cart.map(({ productId, color, size, quantity }) => ({ productId, color, size, quantity }));
+        const response = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({
+          customer: { name: formData.get('name'), email: formData.get('email'), phone: formData.get('phone'), company: formData.get('company') },
+          delivery: { street: formData.get('street'), city: formData.get('city'), province: formData.get('province'), postal: formData.get('postal'), instructions: formData.get('instructions') },
+          items, reviewedTotal: Number(subtotal().toFixed(2)),
+        }) });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.paymentUrl) throw new Error(result.error || 'Payment could not be started.');
+        try { sessionStorage.setItem(`sun-checkout:${result.orderId}`, JSON.stringify(items)); } catch { /* Payment can proceed without cart cleanup. */ }
+        location.assign(result.paymentUrl);
+      } catch (error) {
+        if (note) note.innerHTML = `<strong>Payment could not be started:</strong> ${escapeHtml(error.message)} Please try again.`;
+        button.disabled = false; backButton.disabled = false; button.textContent = 'Pay securely with Bob Pay';
+      }
+    });
     document.getElementById('checkoutBack').addEventListener('click', () => { step = Math.max(1, step - 1); showStep(); });
-    form.addEventListener('submit', (e) => e.preventDefault()); renderSummary(); showStep();
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (step < 3) button.click();
+    });
+    renderCheckoutCart();
+    showStep();
   }
 
   document.querySelectorAll('.cart-link').forEach((button) => { if (!button.querySelector('.cart-count')) button.insertAdjacentHTML('beforeend', '<span class="cart-count" hidden>0</span>'); });
-  renderCart(); initShop(); initProduct(); initQuote(); initCheckout();
+  async function initStorefront() {
+    try {
+      const response = await fetch('/api/products', { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(4000) });
+      const catalogue = response.ok ? await response.json() : null;
+      if (Array.isArray(catalogue)) products = catalogue;
+    } catch { /* The bundled catalogue remains available for static previews. */ }
+    for (const item of cart) {
+      const product = getProduct(item.productId);
+      const price = product?.availableSizes?.find((option) => option.value === item.size)?.price ?? product?.retailPrice;
+      if (Number.isFinite(price)) item.price = price;
+    }
+    renderCart(); initShop(); initProduct(); initQuote(); initCheckout();
+  }
+  initStorefront();
 })();

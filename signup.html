@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create your Sun Diverse customer account.">
+  <title>Create account | Sun Diverse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="brand-icons.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="auth-body">
+  <a class="skip-link" href="#signupForm">Skip to account creation</a>
+
+  <main class="auth-shell">
+    <section class="auth-story" aria-labelledby="authStoryTitle">
+      <div class="auth-story__image" aria-hidden="true"></div>
+      <div class="auth-story__shade" aria-hidden="true"></div>
+
+      <a class="auth-brand" href="index.html" aria-label="Sun Diverse home">
+        <img src="Logo.png" alt="Sun Diverse Group">
+      </a>
+
+      <div class="auth-story__content">
+        <p class="auth-eyebrow">Plan with confidence</p>
+        <h1 id="authStoryTitle">Your projects,<br>ready when you are.</h1>
+        <p class="auth-story__intro">Create an account to keep your product selections, quote requests and project details together.</p>
+
+        <ul class="auth-benefits" aria-label="Account benefits">
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Save product selections</span></li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Keep project details organised</span></li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Get support from our team</span></li>
+        </ul>
+      </div>
+
+      <p class="auth-story__support">Project support <a href="tel:0696370582">069 637 0582</a></p>
+    </section>
+
+    <section class="auth-panel auth-panel--signup" aria-labelledby="signupTitle">
+      <div class="auth-panel__topbar">
+        <a href="shop.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to shop</a>
+        <a href="index.html" class="auth-panel__home" aria-label="Sun Diverse home">
+          <img src="Logo.png" alt="Sun Diverse Group">
+        </a>
+      </div>
+
+      <div class="auth-card">
+        <div id="signupView">
+          <p class="auth-kicker">Customer account</p>
+          <h2 id="signupTitle">Create your account</h2>
+          <p class="auth-lead">Set up your details to make future orders and project planning easier.</p>
+
+          <form id="signupForm" class="signup-form" method="post" novalidate>
+            <div class="signup-grid">
+              <div class="form-field">
+                <label for="firstName">First name</label>
+                <input id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="First name" aria-describedby="firstNameError" required>
+                <p class="field-error" id="firstNameError" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="lastName">Last name</label>
+                <input id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Last name" aria-describedby="lastNameError" required>
+                <p class="field-error" id="lastNameError" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="signupEmail">Email address</label>
+                <input id="signupEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="signupEmailError" required>
+                <p class="field-error" id="signupEmailError" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="signupPhone">Phone number</label>
+                <input id="signupPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Phone number" aria-describedby="signupPhoneError" required>
+                <p class="field-error" id="signupPhoneError" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="signupPassword">Password</label>
+                <div class="password-field">
+                  <input id="signupPassword" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" aria-describedby="signupPasswordError" minlength="8" required>
+                  <button class="password-toggle" type="button" data-password-toggle="signupPassword" aria-label="Show password" aria-pressed="false">
+                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <p class="field-error" id="signupPasswordError" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="confirmPassword">Confirm password</label>
+                <div class="password-field">
+                  <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Repeat password" aria-describedby="confirmPasswordError" minlength="8" required>
+                  <button class="password-toggle" type="button" data-password-toggle="confirmPassword" aria-label="Show password" aria-pressed="false">
+                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <p class="field-error" id="confirmPasswordError" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <label class="terms-option">
+              <input id="acceptTerms" name="acceptTerms" type="checkbox" aria-describedby="termsError" required>
+              <span>I agree to the Terms of Use and acknowledge the Privacy Policy.</span>
+            </label>
+            <p class="field-error" id="termsError" aria-live="polite"></p>
+
+            <button class="auth-submit" type="submit">
+              <span>Create account</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+            <p class="form-status" id="signupStatus" aria-live="polite"></p>
+          </form>
+
+          <div class="auth-secondary">
+            <p>Already have an account?</p>
+            <a href="login.html">Sign in <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+
+          <div class="auth-secondary auth-secondary--compact">
+            <p>Industry professional?</p>
+            <a href="contact.html?service=Trade%20account%20application#quoteForm">Request a trade account <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <section class="login-success" id="signupSuccess" hidden aria-labelledby="signupSuccessTitle">
+          <span class="login-success__icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+          <p class="auth-kicker">Account created</p>
+          <h2 id="signupSuccessTitle" tabindex="-1">Welcome to Sun Diverse.</h2>
+          <p id="signupAccountStatus">Your account is ready. Sign in with your email and password.</p>
+          <div class="login-success__actions">
+            <a class="auth-submit" href="shop.html"><span>Continue shopping</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="secondary-action" href="login.html">Go to sign in</a>
+          </div>
+        </section>
+      </div>
+
+      <p class="auth-legal">Your information is used to manage your account, orders and project requests.</p>
+    </section>
+  </main>
+
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/account/signup.js"></script>
+</body>
+</html>

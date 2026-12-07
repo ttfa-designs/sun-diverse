@@ -2,8 +2,54 @@
 
 Static, responsive multi-page HTML/CSS/JS website for Sun Diverse Group. The individual pages share the original maroon palette, typography and responsive navigation.
 
+For the production WordPress migration and the prompt to give Codex, read [`CODEX_GO_LIVE_README.md`](CODEX_GO_LIVE_README.md).
+
 ## Run
-Open `index.html` in your browser, or serve the directory with `python3 -m http.server 8000` and visit `http://localhost:8000`.
+
+The shop now needs the Node server for MongoDB data and Bob Pay checkout. Static-only hosting and opening `index.html` directly will not process payments.
+
+1. Install dependencies with `npm install`.
+2. Set `MONGODB_URI` and the Bob Pay settings in the local `.env`, then start the server:
+
+   ```sh
+   npm start
+   ```
+
+3. Visit `http://localhost:3000`.
+
+The first start seeds the existing five products only when the MongoDB `products` collection is empty. Run `npm run seed` to perform the same safe seed explicitly.
+
+### Bob Pay configuration
+
+Start with the Bob Pay sandbox. The server requires:
+
+- `BOBPAY_API_KEY` from a Bob Pay API integration.
+- `BOBPAY_ACCOUNT_CODE` and `BOBPAY_PASSPHRASE` to verify webhook signatures.
+- `PUBLIC_URL`, a public HTTPS origin that Bob Pay can reach for notifications.
+- `BOBPAY_API_URL=https://api.sandbox.bobpay.co.za` while testing.
+
+The key and passphrase belong only in the server environment, never in browser code or version control. Before switching to production, perform a complete sandbox payment and confirm the order changes to `paid` and inventory decreases exactly once.
+
+Payment flow:
+
+1. The browser submits product IDs, options, quantities, customer details and delivery address.
+2. The server reloads prices and stock from MongoDB, creates an unpaid order and requests a one-time Bob Pay link.
+3. Bob Pay sends its webhook to `/api/payments/bobpay/webhook`.
+4. The server verifies source IP, signature, Bob Pay validation response and amount, then updates the order and stock transactionally.
+
+Delivery charges are currently excluded from online payment because no delivery-pricing rules have been supplied.
+
+### Customer accounts
+
+`signup.html` creates customer accounts in MongoDB and signs customers in. `login.html` checks the password on the server, restores the current session on reload, and lets customers sign out. Checkout fills the signed-in customer's name, email and phone. A guest can enter their contact details or sign in and return to the same cart. The order stores a link to the signed-in account and a snapshot of the contact and delivery details entered for that order. Passwords are salted and hashed with scrypt. The browser uses an HTTP-only cookie and MongoDB stores expiring session records. Run deployed instances over HTTPS with `NODE_ENV=production`.
+
+Registration creates customer access. Admin access and trade applications are separate. The password-help link directs customers to support. Email verification and automated password reset require a transactional email integration.
+
+### MongoDB collections and images
+
+Commerce data is stored in `products`, `orders`, `quotes` and `webhook_receipts`. The seed command imports catalogue images into MongoDB GridFS and replaces stored local paths with `/api/images/:id` URLs.
+
+Use **Upload product image** in the admin product editor. The server turns JPEG, PNG, WebP, and GIF files up to 8 MB into WebP images, strips metadata, and fits each frame within 1920 × 1920 pixels. Existing MongoDB products get the new image as their primary storefront photo. New catalogue image imports use the same compression. The upload API also accepts an `ADMIN_API_TOKEN` for scripted uploads.
 
 ## Pages
 - `index.html` — Home
@@ -14,6 +60,8 @@ Open `index.html` in your browser, or serve the directory with `python3 -m http.
 - `product.html?product=…` — Configurable product detail experience
 - `quote.html` — Multi-product quotation request builder
 - `checkout.html` — Multi-step order request flow
+- `login.html` — Unified account sign-in
+- `signup.html` — Customer account registration
 - `admin.html` — Local-first commerce administration panel
 - `projects.html` — Filterable coating and waterproofing project gallery
 - `showroom.html` — Meadowdale showroom details
@@ -22,23 +70,18 @@ Open `index.html` in your browser, or serve the directory with `python3 -m http.
 ## Navbar tools
 - Product search and combined filters update the catalogue on `shop.html`.
 - The cart persists locally and connects product detail pages to checkout.
-- Product/pricing data and quote rules are maintained in `shop-data.js`.
+- `assets/js/site.js` contains shared page behavior, with account scripts in `assets/js/account/`, storefront scripts and the seed catalogue in `assets/js/shop/`, and admin scripts in `assets/js/admin/`.
+- Server routes and database code live in `server/`. Automated checks live in `test/`.
 
-## Local admin panel
+## Admin panel
 
-Serve the site and open `admin.html`.
+Start the Node server and open `admin.html`. Administrator accounts and sessions are stored in MongoDB, separately from customer accounts. To create an admin account, pass the email address to `node server/seed-admin.js` and provide the password through standard input. The seed command preserves existing accounts.
 
-- Email: `admin@sundiverse.co.za`
-- Password: `admin123`
-
-Products, orders, quote requests, customers, analytics, settings, CSV exports
-and JSON backup/restore work locally. Data is stored in `localStorage`. Product
-edits are reflected in the shop, completed checkout requests create orders, and
-quote-form submissions enter the admin quote pipeline.
+The admin workspace still reads and writes its browser-local dataset. MongoDB holds the storefront catalogue, checkout orders, and submitted quotes. Connect the admin product, order, and quote screens to a protected API before using the dashboard to manage real orders.
 
 ### Production migration
 
-Persistence and local authentication are isolated in `data-service.js`. The
+Browser-local persistence is isolated in `assets/js/shop/data-service.js`. The
 admin and storefront consume `window.SunDiverseData`; replace that adapter with
 an API-backed implementation exposing the same methods. The UI does not need to
 be rebuilt.

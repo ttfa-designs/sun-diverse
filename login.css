@@ -251,35 +251,8 @@
   line-height: 1.65;
 }
 
-.account-switch {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: 2rem 0 1.75rem;
-  padding: 0.28rem;
-  border: 1px solid var(--auth-line);
-  background: #ede9e2;
-}
-
-.account-switch__button {
-  min-height: 2.9rem;
-  padding: 0.65rem 1rem;
-  color: var(--auth-muted);
-  border: 0;
-  background: transparent;
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: color 180ms ease, background 180ms ease, box-shadow 180ms ease;
-}
-
-.account-switch__button.is-active {
-  color: var(--auth-maroon);
-  background: #fff;
-  box-shadow: 0 0.3rem 1rem rgba(58, 43, 38, 0.08);
-}
-
 .login-form,
+.signup-form,
 .recovery-form {
   display: grid;
   gap: 1.15rem;
@@ -451,6 +424,61 @@
 .auth-secondary i {
   margin-left: 0.35rem;
   font-size: 0.7rem;
+}
+
+.auth-secondary--compact {
+  margin-top: 0.85rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.signup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+}
+
+.signup-grid .form-field--full {
+  grid-column: 1 / -1;
+}
+
+.terms-option {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  color: var(--auth-muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.terms-option input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--auth-maroon);
+}
+
+.terms-option a {
+  color: var(--auth-maroon);
+  font-weight: 700;
+}
+
+.auth-panel--signup {
+  justify-content: flex-start;
+  overflow-y: auto;
+  padding-top: clamp(6rem, 9vh, 8rem);
+}
+
+.auth-panel--signup .auth-card {
+  margin: auto;
+  padding: 2rem 0 3rem;
+}
+
+.auth-panel--signup .auth-legal {
+  position: static;
+  margin-top: 1rem;
 }
 
 .auth-note {
@@ -635,6 +663,14 @@ input:focus-visible {
 
   .auth-card {
     width: 100%;
+  }
+
+  .signup-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .signup-grid .form-field--full {
+    grid-column: auto;
   }
 
   .auth-card h2 {

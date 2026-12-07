@@ -13,7 +13,6 @@
     orders: 'sun-diverse-admin-orders-v1',
     quotes: 'sun-diverse-admin-quotes-v1',
     settings: 'sun-diverse-admin-settings-v1',
-    session: 'sun-diverse-admin-session-v1',
   };
 
   const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -161,13 +160,6 @@
     },
     getSettings() { return read(KEYS.settings, defaultSettings); },
     saveSettings(settings) { return write(KEYS.settings, { ...defaultSettings, ...settings }); },
-    getSession() { return read(KEYS.session, null); },
-    signIn(email, password) {
-      if (email.toLowerCase() !== 'admin@sundiverse.co.za' || password !== 'admin123') return null;
-      const session = { email, name: 'Administrator', role: 'Owner', signedInAt: isoNow() };
-      write(KEYS.session, session); return clone(session);
-    },
-    signOut() { localStorage.removeItem(KEYS.session); },
     exportAll() {
       return { version: 1, exportedAt: isoNow(), products: products(), orders: orders(), quotes: quotes(), settings: service.getSettings() };
     },

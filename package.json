@@ -1,0 +1,24 @@
+{
+  "name": "sun-diverse-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sun Diverse storefront with MongoDB persistence and Bob Pay checkout",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "node --watch server/index.js",
+    "start": "node server/index.js",
+    "seed": "node server/seed.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "mongodb": "^6.12.0",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6"
+  }
+}

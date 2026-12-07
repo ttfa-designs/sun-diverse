@@ -1,5 +1,5 @@
 /* Central catalogue and commercial rules. Connect these values to the production API when available. */
-(() => {
+const SUN_SHOP = (() => {
   const stockDirectory = 'assets/images/typesStock/';
   const stock = [
     {
@@ -28,7 +28,7 @@
     },
   ];
 
-  window.SUN_SHOP = {
+  return {
     config: {
       currency: 'ZAR',
       bulkQuoteThreshold: 10,
@@ -58,3 +58,6 @@
     }),
   };
 })();
+
+if (typeof window !== 'undefined') window.SUN_SHOP = SUN_SHOP;
+if (typeof module !== 'undefined' && module.exports) module.exports = SUN_SHOP;
