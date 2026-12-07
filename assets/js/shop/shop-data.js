@@ -1,5 +1,5 @@
 /* Central catalogue and commercial rules. Connect these values to the production API when available. */
-window.SUN_SHOP = {
+const SUN_SHOP = {
   config: {
     currency: 'ZAR',
     bulkQuoteThreshold: 10,
@@ -72,3 +72,6 @@ window.SUN_SHOP = {
     },
   ],
 };
+
+if (typeof window !== 'undefined') window.SUN_SHOP = SUN_SHOP;
+if (typeof module !== 'undefined' && module.exports) module.exports = SUN_SHOP;

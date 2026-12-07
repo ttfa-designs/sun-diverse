@@ -8,15 +8,33 @@ document.addEventListener("DOMContentLoaded", () => {
   const passwordInput = document.getElementById("loginPassword");
   const rememberEmail = document.getElementById("rememberEmail");
   const passwordToggle = document.getElementById("passwordToggle");
-  const accountType = document.getElementById("accountType");
-  const accountDescription = document.getElementById("accountDescription");
-  const switchButtons = document.querySelectorAll("[data-account-type]");
   const formStatus = document.getElementById("formStatus");
   const recoveryDialog = document.getElementById("recoveryDialog");
-  const recoveryForm = document.getElementById("recoveryForm");
-  const recoveryEmail = document.getElementById("recoveryEmail");
-  const recoveryError = document.getElementById("recoveryError");
-  const recoveryStatus = document.getElementById("recoveryStatus");
+  const logoutButton = document.getElementById("useAnotherAccount");
+  const sessionStatus = document.getElementById("sessionStatus");
+  const submit = loginForm.querySelector('[type="submit"]');
+  const fromCheckout = new URLSearchParams(location.search).get("next") === "checkout";
+  if (fromCheckout) loginView.querySelector('a[href="signup.html"]').href = "signup.html?next=checkout";
+
+  function showAccount(account, focus = false) {
+    if (fromCheckout) {
+      location.replace("checkout.html");
+      return;
+    }
+    passwordInput.value = "";
+    loginView.hidden = true;
+    loginSuccess.hidden = false;
+    const title = document.getElementById("successTitle");
+    title.textContent = `Good to see you, ${account.firstName}.`;
+    if (focus) title.focus();
+  }
+
+  submit.disabled = true;
+  fetch("/api/auth/session", { headers: { accept: "application/json" } })
+    .then((response) => response.ok ? response.json() : null)
+    .then((result) => { if (result?.account) showAccount(result.account); })
+    .catch(() => {})
+    .finally(() => { submit.disabled = false; });
 
   const savedEmail = localStorage.getItem("sunDiverseRememberedEmail");
   if (savedEmail) {
@@ -59,21 +77,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return true;
   };
 
-  switchButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const selectedType = button.dataset.accountType;
-      accountType.value = selectedType;
-      switchButtons.forEach((item) => {
-        const isSelected = item === button;
-        item.classList.toggle("is-active", isSelected);
-        item.setAttribute("aria-pressed", String(isSelected));
-      });
-      accountDescription.textContent = selectedType === "trade"
-        ? "Access trade pricing, project quotes and account support."
-        : "Sign in to continue shopping and planning your project.";
-    });
-  });
-
   passwordToggle.addEventListener("click", () => {
     const isVisible = passwordInput.type === "text";
     passwordInput.type = isVisible ? "password" : "text";
@@ -91,8 +94,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (passwordInput.getAttribute("aria-invalid") === "true") validatePassword();
   });
 
-  loginForm.addEventListener("submit", (event) => {
+  loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (submit.disabled) return;
     formStatus.textContent = "";
     const emailIsValid = validateEmail(emailInput);
     const passwordIsValid = validatePassword();
@@ -103,30 +107,52 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (rememberEmail.checked) {
-      localStorage.setItem("sunDiverseRememberedEmail", emailInput.value.trim());
-    } else {
-      localStorage.removeItem("sunDiverseRememberedEmail");
+    submit.disabled = true;
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: emailInput.value.trim(), password: passwordInput.value }),
+      });
+      if ([404, 405].includes(response.status) && ["localhost", "127.0.0.1"].includes(location.hostname)) {
+        throw new Error("This preview does not support sign-in. Open http://localhost:3000/login.html.");
+      }
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.account) throw new Error(result.error || "Sign-in is unavailable. Please try again.");
+      if (rememberEmail.checked) {
+        localStorage.setItem("sunDiverseRememberedEmail", emailInput.value.trim());
+      } else {
+        localStorage.removeItem("sunDiverseRememberedEmail");
+      }
+      showAccount(result.account, true);
+    } catch (error) {
+      formStatus.textContent = error.message;
+    } finally {
+      submit.disabled = false;
     }
-
-    passwordInput.value = "";
-    loginView.hidden = true;
-    loginSuccess.hidden = false;
-    document.getElementById("successTitle").focus?.();
   });
 
-  document.getElementById("useAnotherAccount").addEventListener("click", () => {
-    loginSuccess.hidden = true;
-    loginView.hidden = false;
-    passwordInput.focus();
+  logoutButton.addEventListener("click", async () => {
+    logoutButton.disabled = true;
+    sessionStatus.textContent = "";
+    try {
+      const response = await fetch("/api/auth/logout", {
+        method: "POST", headers: { "content-type": "application/json" }, body: "{}",
+      });
+      if (!response.ok) throw new Error();
+      loginSuccess.hidden = true;
+      loginView.hidden = false;
+      formStatus.textContent = "You signed out.";
+      emailInput.focus();
+    } catch {
+      sessionStatus.textContent = "Sign-out failed. Please try again.";
+    } finally {
+      logoutButton.disabled = false;
+    }
   });
 
   document.getElementById("forgotPasswordButton").addEventListener("click", () => {
-    recoveryEmail.value = emailInput.value.trim();
-    recoveryError.textContent = "";
-    recoveryStatus.textContent = "";
     recoveryDialog.showModal();
-    setTimeout(() => recoveryEmail.focus(), 0);
   });
 
   document.getElementById("closeRecovery").addEventListener("click", () => recoveryDialog.close());
@@ -135,15 +161,4 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.target === recoveryDialog) recoveryDialog.close();
   });
 
-  recoveryForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const value = recoveryEmail.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      recoveryError.textContent = "Enter a valid email address.";
-      recoveryEmail.focus();
-      return;
-    }
-    recoveryError.textContent = "";
-    recoveryStatus.textContent = "Request prepared. Please contact support if you need immediate assistance.";
-  });
 });

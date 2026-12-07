@@ -75,6 +75,12 @@ if (productSearch && productCards.length && productSearchStatus) {
 
 const quoteForm = document.getElementById('quoteForm');
 if (quoteForm) {
+  const requestedService = new URLSearchParams(window.location.search).get('service');
+  const serviceSelect = quoteForm.querySelector('[name="service"]');
+  if (requestedService && serviceSelect && [...serviceSelect.options].some((option) => option.value === requestedService)) {
+    serviceSelect.value = requestedService;
+  }
+
   quoteForm.addEventListener('submit', (event) => {
     event.preventDefault();
 

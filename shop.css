@@ -186,6 +186,8 @@
 .step.active { color: var(--maroon); font-weight: 800; }
 .step.active:after { border-color: var(--maroon); background: var(--maroon); }
 .checkout-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 28px; }
+.checkout-actions [hidden], #checkoutAside[hidden] { display: none; }
+.checkout-actions #checkoutNext { margin-inline-start: auto; }
 .confirmation { padding: 40px; background: var(--shop-warm); text-align: center; }
 .confirmation i { color: var(--shop-green); font-size: 44px; }
 body.drawer-open { overflow: hidden; }
